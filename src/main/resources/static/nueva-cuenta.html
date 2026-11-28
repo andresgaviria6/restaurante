@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nueva cuenta | Sabor Urbano</title>
+</head>
+<body>
+  <nav>
+    <a href="/">Sabor Urbano</a>
+    <a href="/">Volver al panel</a>
+  </nav>
+  <main>
+    <header>
+      <p>Meseros · Cuenta</p>
+      <h1 id="pageTitle">Armar pedido</h1>
+      <p>Selecciona dónde va la cuenta y agrega productos.</p>
+      <p id="draftBadge">Nueva cuenta</p>
+    </header>
+    <section>
+        <section>
+          <h2>1. Cliente y atención</h2>
+          <label for="cliente">Cliente o nombre para esta cuenta *</label>
+          <input id="cliente" list="clientes" placeholder="Escribe el nombre del cliente" required>
+          <datalist id="clientes"></datalist>
+          <label for="atencion">Tipo de atención</label>
+          <input id="atencion" placeholder="Mesa, mostrador o domicilio" required>
+        </section>
+        <section>
+          <h2>2. Agrega productos</h2>
+          <p>Selecciona una categoría y pulsa un producto para agregar una unidad.</p>
+<details><summary>Fritos</summary><p>Empanadas, butifarra, torta de carne y palitos de queso.</p>
+<button type="button" class="product-card"><strong>Empanada de papa y carne</strong> — <span>Unidad</span> — <span class="product-price">$2.000</span></button>
+<button type="button" class="product-card"><strong>Empanada de arroz y carne</strong> — <span>Unidad</span> — <span class="product-price">$2.000</span></button>
+<button type="button" class="product-card"><strong>Butifarra</strong> — <span>Unidad</span> — <span class="product-price">$1.000</span></button>
+<button type="button" class="product-card"><strong>Torta de carne</strong> — <span>Unidad</span> — <span class="product-price">$10.000</span></button>
+<button type="button" class="product-card"><strong>Pastel de pollo</strong> — <span>Unidad</span> — <span class="product-price">$3.000</span></button>
+<button type="button" class="product-card"><strong>Palito de queso</strong> — <span>Unidad</span> — <span class="product-price">$3.000</span></button>
+</details>
+<details><summary>Comidas rápidas</summary><p>Perro, hamburguesa, arepa de queso y salchipapas.</p>
+<button type="button" class="product-card"><strong>Perro</strong> — <span>Unidad</span> — <span class="product-price">$11.000</span></button>
+<button type="button" class="product-card"><strong>Hamburguesa</strong> — <span>Personalizable</span> — <span class="product-price">$20.000</span></button>
+<button type="button" class="product-card"><strong>Salchipapa clásica</strong> — <span>Papa y salchicha</span> — <span class="product-price">$10.000</span></button>
+<button type="button" class="product-card"><strong>Salchipapa especial</strong> — <span>Tocineta, queso y huevos de codorniz</span> — <span class="product-price">$15.000</span></button>
+<button type="button" class="product-card"><strong>Arepa de queso</strong> — <span>Unidad</span> — <span class="product-price">$10.000</span></button>
+</details>
+<details><summary>Fuertes</summary><p>Carnes, chuzos, chorizo y picadas.</p>
+<button type="button" class="product-card"><strong>Carne asada de res</strong> — <span>Con acompañamientos</span> — <span class="product-price">$20.000</span></button>
+<button type="button" class="product-card"><strong>Carne asada de cerdo</strong> — <span>Con acompañamientos</span> — <span class="product-price">$20.000</span></button>
+<button type="button" class="product-card"><strong>Carne asada de pollo</strong> — <span>Con acompañamientos</span> — <span class="product-price">$20.000</span></button>
+<button type="button" class="product-card"><strong>Chuzo de cerdo</strong> — <span>Unidad</span> — <span class="product-price">$20.000*</span></button>
+<button type="button" class="product-card"><strong>Chuzo de pollo</strong> — <span>Unidad</span> — <span class="product-price">$20.000*</span></button>
+<button type="button" class="product-card"><strong>Chorizo con arepa y papa</strong> — <span>Porción</span> — <span class="product-price">$10.000</span></button>
+<button type="button" class="product-card"><strong>Picada pequeña</strong> — <span>Porción</span> — <span class="product-price">$35.000</span></button>
+<button type="button" class="product-card"><strong>Picada grande</strong> — <span>Porción</span> — <span class="product-price">$55.000</span></button>
+</details>
+<details><summary>Bebidas</summary><p>Tinto, aromática, café, perico y Milo.</p>
+<button type="button" class="product-card"><strong>Tinto</strong> — <span>Taza</span> — <span class="product-price">$1.000</span></button>
+<button type="button" class="product-card"><strong>Aromática</strong> — <span>Taza</span> — <span class="product-price">$1.000</span></button>
+<button type="button" class="product-card"><strong>Café</strong> — <span>Taza</span> — <span class="product-price">$2.000</span></button>
+<button type="button" class="product-card"><strong>Perico</strong> — <span>Café con leche</span> — <span class="product-price">$1.500</span></button>
+<button type="button" class="product-card"><strong>Milo</strong> — <span>Taza</span> — <span class="product-price">$3.000</span></button>
+</details><p>Precios de referencia: falta confirmar el precio de cada chuzo y otras variantes.</p>
+        </section>
+    </section>
+    <aside>
+      <h2>Pedido actual</h2>
+      <p id="itemCount">0 unidades</p>
+      <p id="accountPreview">Cuenta nueva</p>
+      <div id="cartLines"><p>Aún no has agregado productos.</p></div>
+      <p>Total <strong id="totalAmount">$0</strong></p>
+      <p>Saldo pendiente <strong id="balanceAmount">$0</strong></p>
+      <button type="button" id="payNow">Pagar ahora</button>
+      <p>Prototipo local: las cuentas se guardan en este navegador.</p>
+    </aside>
+  </main>
+  <dialog id="paymentModal" aria-labelledby="paymentTitle">
+    <h2 id="paymentTitle">Registrar pago</h2>
+    <button type="button" id="closePayment">Cerrar</button>
+    <p>Selecciona los productos y cantidades que se van a pagar.</p>
+    <button type="button" id="selectAllPayment">Seleccionar todo</button>
+    <div id="paymentItems"></div>
+    <p>Total seleccionado <strong id="selectedPaymentTotal">$0</strong></p>
+    <p>Forma de pago</p>
+    <label><input type="radio" name="paymentMethod" id="cashMethod" value="Efectivo" checked> Efectivo</label>
+    <label><input type="radio" name="paymentMethod" id="transferMethod" value="Transferencia"> Transferencia</label>
+    <button type="button" id="cancelPayment">Cancelar</button>
+    <button type="button" id="confirmPayment">Confirmar pago seleccionado</button>
+  </dialog>
+  <script>
+    (() => {
+      const money = value => '$' + new Intl.NumberFormat('es-CO').format(value);
+      const items = [];
+      const cart = document.getElementById('cartLines');
+      const totalNode = document.getElementById('totalAmount');
+      const balanceNode = document.getElementById('balanceAmount');
+      let existingAccount = null;
+      let lastProductAddedAt = null;
+      const savedClients = JSON.parse(localStorage.getItem('saborUrbanoClientes') || '[]');
+      const customerOptions = document.getElementById('clientes');
+      customerOptions.replaceChildren();
+      ['Cliente ocasional', ...savedClients.map(client => client.name)].sort((a, b) => a.localeCompare(b, 'es')).forEach(name => { const option = document.createElement('option'); option.value = name; customerOptions.append(option); });
+      const total = () => items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      function render() {
+        cart.replaceChildren();
+        if (!items.length) {
+          cart.innerHTML = '<div class="text-secondary small py-4 text-center">Aún no has agregado productos.</div>';
+        }
+        items.forEach((item, index) => {
+          const paidQty = Math.min(item.quantity, item.paidQty || 0);
+          const pendingQty = item.quantity - paidQty;
+          const addRow = (quantity, paid = false) => {
+            const row = document.createElement('div');
+            row.className = `cart-line ${paid ? 'paid-line' : ''}`;
+            row.innerHTML = `<div><strong class="paid-name"></strong><div class="product-info"></div><div class="line-note"></div>${paid ? '<div>PAGADO</div>' : `<label>Cantidad <input class="quantity-input" type="number" min="1" value="${quantity}"></label> <button type="button" class="remove-line">Quitar</button>`}</div><strong class="line-total"></strong>`;
+            row.querySelector('.paid-name').textContent = item.name;
+            row.querySelector('.product-info').textContent = `${quantity} × ${money(item.price)}`;
+            row.querySelector('.line-note').textContent = item.note ? `Nota: ${item.note}` : '';
+            row.querySelector('.line-total').textContent = money(item.price * quantity);
+            if (!paid) {
+              const quantityInput = row.querySelector('.quantity-input');
+              quantityInput.min = 1;
+              quantityInput.value = pendingQty;
+              quantityInput.addEventListener('change', () => {
+                const pendingQuantity = Math.max(0, Number(quantityInput.value) || 0);
+                item.quantity = paidQty + pendingQuantity;
+                if (item.quantity === 0) items.splice(index, 1);
+                render();
+              });
+              row.querySelector('.remove-line').onclick = () => {
+                item.quantity = paidQty;
+                if (!item.quantity) items.splice(index, 1);
+                render();
+              };
+            }
+            cart.append(row);
+          };
+          if (paidQty) addRow(paidQty, true);
+          if (pendingQty) addRow(pendingQty, false);
+        });
+        const pendingCount = items.reduce((sum, item) => sum + item.quantity - (item.paidQty || 0), 0);
+        document.getElementById('itemCount').textContent = `${pendingCount} pendientes`;
+        totalNode.textContent = money(total());
+        balanceNode.textContent = money(Math.max(0, total() - (existingAccount?.paid || 0)));
+      }
+
+      const accountId = new URLSearchParams(location.search).get('cuenta');
+      if (accountId) {
+        const accounts = JSON.parse(localStorage.getItem('saborUrbanoCuentas') || '[]');
+        existingAccount = accounts.find(account => String(account.number) === accountId);
+        if (!existingAccount) {
+          alert('No se encontró esa cuenta guardada en este navegador.');
+          location.href = '/';
+          return;
+        }
+        document.getElementById('pageTitle').textContent = `Cuenta #${String(existingAccount.number).padStart(4, '0')}`;
+        document.getElementById('draftBadge').textContent = existingAccount.status;
+        document.getElementById('cliente').value = existingAccount.customer;
+        document.getElementById('cliente').readOnly = true;
+        document.getElementById('cliente').removeAttribute('list');
+        document.getElementById('cliente').classList.add('bg-light');
+        document.getElementById('accountPreview').textContent = `${existingAccount.service} · Cliente bloqueado`;
+        document.getElementById('atencion').value = existingAccount.service;
+        items.push(...existingAccount.lines.map(line => ({ ...line })));
+        lastProductAddedAt = existingAccount.lastProductAt || existingAccount.createdAt || null;
+        document.getElementById('payNow').textContent = 'Registrar pago';
+      }
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        card.type = 'button';
+        card.addEventListener('click', () => {
+          const name = card.querySelector('strong').textContent.trim();
+          const priceText = card.querySelector('.product-price')?.textContent || ''; 
+          const price = Number(priceText.replace(/[^0-9]/g, ''));
+          if (!price) { alert('Este producto necesita un precio válido.'); return; }
+          const existing = items.find(item => item.name === name && !item.note && item.quantity > (item.paidQty || 0));
+          if (existing) existing.quantity++;
+          else items.push({ name, price, quantity: 1, note: '' });
+          lastProductAddedAt = new Date().toISOString();
+          render();
+        });
+      });
+      document.getElementById('cliente').addEventListener('input', event => {
+        document.getElementById('accountPreview').textContent = `Cuenta nueva · ${event.target.value || 'sin nombre'}`;
+      });
+      function saveAccount(paid = 0, method = '', allocations = [], closeUnpaid = false) {
+        const customer = document.getElementById('cliente').value.trim();
+        const service = document.getElementById('atencion').value.trim();
+        const registeredCustomer = savedClients.find(client => client.name.toLocaleLowerCase() === customer.toLocaleLowerCase());
+        if (!customer) { alert('Escribe o selecciona un cliente para esta cuenta.'); document.getElementById('cliente').focus(); return false; }
+        if (!items.length) { alert('Agrega al menos un producto.'); return; }
+        if (!service) { alert('Escribe el tipo de atención, por ejemplo una mesa, mostrador o domicilio.'); document.getElementById('atencion').focus(); return; }
+        if (paid < 0 || paid > total()) { alert('El pago debe estar entre cero y el total de la cuenta.'); return; }
+        const accounts = JSON.parse(localStorage.getItem('saborUrbanoCuentas') || '[]');
+        if (existingAccount) {
+          existingAccount.lines = items.map(item => ({ ...item }));
+          existingAccount.total = total();
+          existingAccount.balance = Math.max(0, existingAccount.total - existingAccount.paid);
+          existingAccount.service = service;
+          existingAccount.customerId = registeredCustomer?.id ?? existingAccount.customerId ?? null;
+          existingAccount.status = existingAccount.balance === 0 ? 'Pagada' : existingAccount.paid ? 'Pago parcial' : 'Pendiente';
+          existingAccount.accountState = closeUnpaid ? 'Cerrada sin pagar' : 'Activa';
+          existingAccount.lastProductAt = lastProductAddedAt || existingAccount.lastProductAt || existingAccount.createdAt;
+          existingAccount.closedAt = closeUnpaid ? new Date().toISOString() : null;
+          existingAccount.updatedAt = new Date().toISOString();
+          const existingIndex = accounts.findIndex(account => String(account.number) === String(existingAccount.number));
+          if (existingIndex === -1) { alert('No se encontró la cuenta para actualizar.'); return false; }
+          accounts[existingIndex] = existingAccount;
+          localStorage.setItem('saborUrbanoCuentas', JSON.stringify(accounts));
+          alert('Cambios guardados en la cuenta.');
+          window.location.href = '/';
+          return true;
+        }
+        const number = 43 + accounts.length;
+        const account = {
+          number, customer: customer || 'Cliente ocasional', service,
+          customerId: registeredCustomer?.id ?? null,
+          lines: items.map((item, index) => ({ ...item, paidQty: allocations.find(entry => entry.index === index)?.quantity || 0 })), total: total(), paid,
+          balance: total() - paid,
+          accountState: closeUnpaid ? 'Cerrada sin pagar' : 'Activa',
+          lastProductAt: lastProductAddedAt || new Date().toISOString(),
+          closedAt: closeUnpaid ? new Date().toISOString() : null,
+          payments: paid ? [{ amount: paid, method, date: new Date().toISOString() }] : [],
+          status: paid === total() ? 'Pagada' : paid ? 'Pago parcial' : 'Pendiente',
+          createdAt: new Date().toISOString()
+        };
+        accounts.push(account);
+        localStorage.setItem('saborUrbanoCuentas', JSON.stringify(accounts));
+        alert(closeUnpaid ? `Cuenta #${String(number).padStart(4, '0')} cerrada sin pagar. La deuda quedó registrada.` : `Cuenta #${String(number).padStart(4, '0')} guardada en este navegador. Saldo pendiente: ${money(account.balance)}.`);
+        window.location.href = '/';
+        return true;
+      }
+      document.getElementById('payNow').addEventListener('click', () => {
+        if (!document.getElementById('cliente').value.trim()) { alert('Escribe o selecciona un cliente para esta cuenta.'); document.getElementById('cliente').focus(); return; }
+        if (!items.length) { alert('Agrega al menos un producto antes de pagar.'); return; }
+        if (!document.getElementById('atencion').value.trim()) { alert('Escribe el tipo de atención, por ejemplo una mesa, mostrador o domicilio.'); document.getElementById('atencion').focus(); return; }
+        renderPaymentChoices();
+        document.getElementById('paymentModal').showModal();
+      });
+      function renderPaymentChoices() {
+        const container = document.getElementById('paymentItems');
+        container.replaceChildren();
+        items.forEach((item, index) => {
+          const alreadyPaid = item.paidQty || 0;
+          const available = Math.max(0, item.quantity - alreadyPaid);
+          if (!available) return;
+          const row = document.createElement('div');
+          row.className = 'd-flex align-items-center justify-content-between gap-3 py-2 border-bottom';
+          row.innerHTML = '<div class="min-w-0"><div class="fw-semibold product-name"></div><div class="small text-secondary price-info"></div></div><input class="form-control payment-quantity" type="number" min="0" value="0">';
+          row.querySelector('.product-name').textContent = item.name;
+          row.querySelector('.price-info').textContent = `${money(item.price)} c/u · ${available} disponible(s)`;
+          const input = row.querySelector('.payment-quantity');
+          input.max = available;
+          input.dataset.lineIndex = index;
+          input.addEventListener('input', updatePaymentTotal);
+          container.append(row);
+        });
+        updatePaymentTotal();
+      }
+      function updatePaymentTotal() {
+        const sum = [...document.querySelectorAll('.payment-quantity')].reduce((totalValue, input) => {
+          const index = Number(input.dataset.lineIndex);
+          const quantity = Math.min(Number(input.max), Math.max(0, Number(input.value) || 0));
+          return totalValue + quantity * items[index].price;
+        }, 0);
+        document.getElementById('selectedPaymentTotal').textContent = money(sum);
+      }
+      document.getElementById('closePayment').onclick = () => document.getElementById('paymentModal').close();
+      document.getElementById('cancelPayment').onclick = () => document.getElementById('paymentModal').close();
+      document.getElementById('selectAllPayment').addEventListener('click', () => {
+        document.querySelectorAll('.payment-quantity').forEach(input => { input.value = input.max; });
+        updatePaymentTotal();
+      });
+      document.getElementById('confirmPayment').addEventListener('click', () => {
+        const allocations = [...document.querySelectorAll('.payment-quantity')].map(input => ({ index: Number(input.dataset.lineIndex), quantity: Math.min(Number(input.max), Math.max(0, Number(input.value) || 0)) })).filter(entry => entry.quantity > 0);
+        if (!allocations.length) { alert('Selecciona al menos un producto o una cantidad para pagar.'); return; }
+        const amount = allocations.reduce((sum, entry) => sum + items[entry.index].price * entry.quantity, 0);
+        const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+        if (existingAccount) {
+          const accounts = JSON.parse(localStorage.getItem('saborUrbanoCuentas') || '[]');
+          existingAccount.paid += amount;
+          existingAccount.balance = Math.max(0, total() - existingAccount.paid);
+          existingAccount.total = total();
+          allocations.forEach(entry => { items[entry.index].paidQty = (items[entry.index].paidQty || 0) + entry.quantity; });
+          existingAccount.lines = items.map(item => ({ ...item }));
+          existingAccount.payments.push({ amount, method, items: allocations.map(entry => ({ name: items[entry.index].name, quantity: entry.quantity })), date: new Date().toISOString() });
+          existingAccount.status = existingAccount.balance === 0 ? 'Pagada' : 'Pago parcial';
+          const existingIndex = accounts.findIndex(account => String(account.number) === String(existingAccount.number));
+          if (existingIndex === -1) { alert('No se encontró la cuenta para registrar el pago.'); return; }
+          accounts[existingIndex] = existingAccount;
+          localStorage.setItem('saborUrbanoCuentas', JSON.stringify(accounts));
+          alert(`Pago registrado. Saldo pendiente: ${money(existingAccount.balance)}.`);
+          window.location.href = '/';
+          return;
+        }
+        if (saveAccount(amount, method, allocations)) document.getElementById('paymentModal').close();
+      });
+      render();
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clientes | RestauranteApp</title>
+</head>
+<body>
+  <nav class="navbar navbar-dark py-3"><div class="container-xl"><a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/"><span class="brand-mark">S</span>RestauranteApp</a><a class="btn btn-sm btn-outline-light" href="/">← Volver al panel</a></div></nav>
+  <main class="container-xl py-4 py-lg-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4"><div><div class="eyebrow mb-2">Administración · Clientes</div><h1 class="h2 fw-bold mb-1">Clientes y cuentas pendientes</h1><p class="text-secondary mb-0">Registra clientes y consulta deudas sin mezclarlas con las cuentas activas.</p></div><button class="btn btn-success rounded-3 px-4" id="newClient">＋ Registrar cliente</button></div>
+    <div class="row g-3 mb-4"><div class="col-md-4"><div class="panel p-3"><div class="small text-secondary">Clientes registrados</div><div class="h3 fw-bold mb-0" id="clientCount">0</div></div></div><div class="col-md-4"><div class="panel p-3"><div class="small text-secondary">Cuentas cerradas con deuda</div><div class="h3 fw-bold mb-0" id="debtCount">0</div></div></div><div class="col-md-4"><div class="panel p-3"><div class="small text-secondary">Saldo por cobrar</div><div class="h3 fw-bold mb-0" id="debtTotal">$0</div></div></div></div>
+
+    <section class="panel p-3 p-lg-4 mb-4"><div class="d-flex justify-content-between align-items-center mb-3"><div><h2 class="h5 fw-bold mb-1">Clientes registrados</h2><p class="small text-secondary mb-0">Identificación, nombre, teléfono y correo son los datos solicitados por la guía.</p></div><input id="clientSearch" class="form-control form-control-sm" placeholder="Filtrar clientes"></div>
+      <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr class="small text-secondary"><th>Cliente</th><th>Identificación</th><th>Teléfono</th><th>Correo</th><th class="text-end">Saldo pendiente</th><th></th></tr></thead><tbody id="clientRows"></tbody></table></div>
+      <div class="small text-secondary mt-3">Cliente ocasional es un registro general del sistema y no requiere datos personales.</div>
+    </section>
+
+    <section class="panel p-3 p-lg-4"><div class="d-flex flex-column flex-md-row justify-content-between gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">Cuentas cerradas sin pagar</h2><p class="small text-secondary mb-0">Se conservan aquí para consultar qué se pidió y cuándo se agregó el último producto.</p></div><select id="debtFilter" class="form-select form-select-sm"><option value="all">Todos los clientes</option><option value="occasion">Cliente ocasional</option></select></div>
+      <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr class="small text-secondary"><th>Cuenta</th><th>Cliente</th><th>Último producto agregado</th><th>Productos</th><th class="text-end">Deuda</th></tr></thead><tbody id="debtRows"></tbody></table></div>
+      <div id="emptyDebts" class="text-secondary text-center py-4 d-none">No hay cuentas cerradas con saldo pendiente.</div>
+    </section>
+  </main>
+
+  <dialog id="clientModal" aria-labelledby="clientModalTitle"><form id="clientForm"><div class="modal-header"><h2 class="modal-title fs-5 fw-bold" id="clientModalTitle">Registrar cliente</h2><button type="button" id="closeClientForm">Cerrar</button></div><div class="modal-body"><input type="hidden" id="clientId"><div class="row g-3"><div class="col-md-6"><label for="identification" class="form-label">Identificación *</label><input class="form-control" id="identification" required></div><div class="col-md-6"><label for="clientName" class="form-label">Nombre *</label><input class="form-control" id="clientName" required></div><div class="col-md-6"><label for="phone" class="form-label">Teléfono *</label><input class="form-control" id="phone" required></div><div class="col-md-6"><label for="email" class="form-label">Correo electrónico *</label><input class="form-control" id="email" type="email" required></div><div class="col-12"><label for="address" class="form-label">Dirección para domicilios</label><input class="form-control" id="address"></div><div class="col-12"><label for="preferences" class="form-label">Preferencias o detalles de comida</label><textarea class="form-control" id="preferences" rows="2"></textarea></div></div><div class="form-text mt-3">El saldo pendiente se calcula desde las cuentas cerradas sin pagar.</div></div><div class="modal-footer"><button type="button" id="cancelClientForm">Cancelar</button><button class="btn btn-success" type="submit">Guardar cliente</button></div></form></dialog>
+  <script>
+    (() => {
+      const clientKey = 'saborUrbanoClientes';
+      const accountKey = 'saborUrbanoCuentas';
+      const clients = JSON.parse(localStorage.getItem(clientKey) || '[]');
+      const accounts = JSON.parse(localStorage.getItem(accountKey) || '[]');
+      const money = value => '$' + new Intl.NumberFormat('es-CO').format(value || 0);
+      const modal = document.getElementById('clientModal');
+      const clientRows = document.getElementById('clientRows');
+      const debtRows = document.getElementById('debtRows');
+
+      function clientFor(account) {
+        if (account.customerId != null) return clients.find(client => String(client.id) === String(account.customerId)) || null;
+        return clients.find(client => client.name.toLocaleLowerCase() === String(account.customer || '').toLocaleLowerCase()) || null;
+      }
+      function closedDebts() { return accounts.filter(account => (account.accountState === 'Cerrada sin pagar' || account.closedWithoutPayment) && account.balance > 0); }
+      function render() {
+        const debts = closedDebts();
+        const search = document.getElementById('clientSearch').value.toLocaleLowerCase();
+        const filter = document.getElementById('debtFilter').value;
+        clientRows.replaceChildren(); debtRows.replaceChildren();
+        const debtFilter = document.getElementById('debtFilter');
+        [...debtFilter.querySelectorAll('option[data-client]')].forEach(option => option.remove());
+        clients.forEach(client => { const option = document.createElement('option'); option.value = String(client.id); option.dataset.client = 'true'; option.textContent = client.name; debtFilter.append(option); });
+        document.getElementById('clientCount').textContent = clients.length;
+        document.getElementById('debtCount').textContent = debts.length;
+        document.getElementById('debtTotal').textContent = money(debts.reduce((sum, account) => sum + account.balance, 0));
+        const occasionDebt = debts.filter(account => !clientFor(account)).reduce((sum, account) => sum + account.balance, 0);
+        const occasionOption = document.querySelector('#debtFilter option[value="occasion"]');
+        occasionOption.textContent = `Cliente ocasional · ${money(occasionDebt)}`;
+        debts.forEach(account => {
+          const registered = clientFor(account);
+          if (filter === 'occasion' && registered) return;
+          if (filter !== 'all' && filter !== 'occasion' && String(registered?.id) !== filter) return;
+          const row = document.createElement('tr'); row.className = 'debt-row';
+          row.innerHTML = '<td class="fw-semibold"></td><td></td><td></td><td class="small"></td><td class="text-end fw-semibold"></td>';
+          row.cells[0].textContent = `#${String(account.number).padStart(4, '0')} · ${account.service || ''}`;
+          row.cells[1].textContent = registered ? registered.name : `Cliente ocasional${account.customer && account.customer !== 'Cliente ocasional' ? ` · ${account.customer}` : ''}`;
+          const stamp = account.lastProductAt || account.createdAt;
+          row.cells[2].textContent = stamp ? new Date(stamp).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' }) : 'Fecha no disponible';
+          row.cells[3].textContent = (account.lines || []).map(line => `${line.quantity} × ${line.name}${line.note ? ` (${line.note})` : ''}`).join(', ');
+          row.cells[4].textContent = money(account.balance);
+          debtRows.append(row);
+        });
+        document.getElementById('emptyDebts').classList.toggle('d-none', debtRows.children.length > 0);
+        const visibleClients = clients.filter(client => `${client.name} ${client.identification} ${client.phone} ${client.email}`.toLocaleLowerCase().includes(search));
+        visibleClients.forEach(client => {
+          const balance = debts.filter(account => clientFor(account)?.id === client.id).reduce((sum, account) => sum + account.balance, 0);
+          const row = document.createElement('tr');
+          row.innerHTML = '<td class="fw-semibold"></td><td></td><td></td><td></td><td class="text-end fw-semibold"></td><td class="text-end text-nowrap"><button class="btn btn-sm btn-outline-success view-debts">Cuentas</button> <button class="btn btn-sm btn-outline-secondary edit-client">Editar</button> <button class="btn btn-sm btn-outline-danger delete-client">Eliminar</button></td>';
+          row.cells[0].textContent = client.name; row.cells[1].textContent = client.identification; row.cells[2].textContent = client.phone; row.cells[3].textContent = client.email; row.cells[4].textContent = money(balance);
+          row.querySelector('.view-debts').onclick = () => { document.getElementById('debtFilter').value = String(client.id); render(); document.getElementById('debtRows').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+          row.querySelector('.edit-client').onclick = () => openForm(client);
+          row.querySelector('.delete-client').onclick = () => {
+            if (accounts.some(account => clientFor(account)?.id === client.id)) { alert('Este cliente tiene cuentas asociadas. No se puede eliminar para conservar su historial.'); return; }
+            if (confirm(`¿Eliminar el registro de ${client.name}?`)) { clients.splice(clients.indexOf(client), 1); persistClients(); render(); }
+          };
+          clientRows.append(row);
+        });
+      }
+      function persistClients() { localStorage.setItem(clientKey, JSON.stringify(clients)); }
+      function openForm(client = null) {
+        document.getElementById('clientForm').reset();
+        document.getElementById('clientId').value = client?.id ?? '';
+        document.getElementById('clientModalTitle').textContent = client ? 'Editar cliente' : 'Registrar cliente';
+        if (client) {
+          document.getElementById('identification').value = client.identification;
+          document.getElementById('clientName').value = client.name;
+          document.getElementById('phone').value = client.phone;
+          document.getElementById('email').value = client.email;
+          document.getElementById('address').value = client.address || '';
+          document.getElementById('preferences').value = client.preferences || '';
+        }
+        modal.showModal();
+      }
+      document.getElementById('newClient').onclick = () => openForm();
+      document.getElementById('closeClientForm').onclick = () => modal.close();
+      document.getElementById('cancelClientForm').onclick = () => modal.close();
+      document.getElementById('clientSearch').addEventListener('input', render);
+      document.getElementById('debtFilter').addEventListener('change', render);
+      document.getElementById('clientForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const id = document.getElementById('clientId').value;
+        const identification = document.getElementById('identification').value.trim();
+        const name = document.getElementById('clientName').value.trim();
+        if (clients.some(client => client.identification === identification && String(client.id) !== id)) { alert('Ya existe un cliente con esa identificación.'); return; }
+        const data = { identification, name, phone: document.getElementById('phone').value.trim(), email: document.getElementById('email').value.trim(), address: document.getElementById('address').value.trim(), preferences: document.getElementById('preferences').value.trim() };
+        if (id) Object.assign(clients.find(client => String(client.id) === id), data);
+        else clients.push({ id: clients.reduce((max, client) => Math.max(max, Number(client.id)), -1) + 1, ...data });
+        persistClients(); modal.close(); render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
