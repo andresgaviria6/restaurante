@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clientes | RestauranteApp</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{--ink:#18231f;--muted:#718078;--green:#176b4b;--lime:#d8f36a;--paper:#f5f7f3}
+    body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.navbar{background:#12251d}
+    .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#173b2c;display:grid;place-items:center;font-weight:900}
+    .panel{border:1px solid #e4e9e2;border-radius:18px;background:#fff;box-shadow:0 8px 24px #14281d08}.eyebrow{color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .table>:not(caption)>*>*{padding:.85rem .7rem}.debt-row{background:#fffaf0}.detail-card{border-left:3px solid var(--green);padding-left:1rem}
+  </style>
 </head>
 <body>
   <nav class="navbar navbar-dark py-3"><div class="container-xl"><a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/"><span class="brand-mark">S</span>RestauranteApp</a><a class="btn btn-sm btn-outline-light" href="/">← Volver al panel</a></div></nav>
@@ -21,7 +29,8 @@
     </section>
   </main>
 
-  <dialog id="clientModal" aria-labelledby="clientModalTitle"><form id="clientForm"><div class="modal-header"><h2 class="modal-title fs-5 fw-bold" id="clientModalTitle">Registrar cliente</h2><button type="button" id="closeClientForm">Cerrar</button></div><div class="modal-body"><input type="hidden" id="clientId"><div class="row g-3"><div class="col-md-6"><label for="identification" class="form-label">Identificación *</label><input class="form-control" id="identification" required></div><div class="col-md-6"><label for="clientName" class="form-label">Nombre *</label><input class="form-control" id="clientName" required></div><div class="col-md-6"><label for="phone" class="form-label">Teléfono *</label><input class="form-control" id="phone" required></div><div class="col-md-6"><label for="email" class="form-label">Correo electrónico *</label><input class="form-control" id="email" type="email" required></div><div class="col-12"><label for="address" class="form-label">Dirección para domicilios</label><input class="form-control" id="address"></div><div class="col-12"><label for="preferences" class="form-label">Preferencias o detalles de comida</label><textarea class="form-control" id="preferences" rows="2"></textarea></div></div><div class="form-text mt-3">El saldo pendiente se calcula desde las cuentas cerradas sin pagar.</div></div><div class="modal-footer"><button type="button" id="cancelClientForm">Cancelar</button><button class="btn btn-success" type="submit">Guardar cliente</button></div></form></dialog>
+  <div class="modal fade" id="clientModal" tabindex="-1" aria-labelledby="clientModalTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="clientForm"><div class="modal-header"><h2 class="modal-title fs-5 fw-bold" id="clientModalTitle">Registrar cliente</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><input type="hidden" id="clientId"><div class="row g-3"><div class="col-md-6"><label for="identification" class="form-label">Identificación *</label><input class="form-control" id="identification" required></div><div class="col-md-6"><label for="clientName" class="form-label">Nombre *</label><input class="form-control" id="clientName" required></div><div class="col-md-6"><label for="phone" class="form-label">Teléfono *</label><input class="form-control" id="phone" required></div><div class="col-md-6"><label for="email" class="form-label">Correo electrónico *</label><input class="form-control" id="email" type="email" required></div><div class="col-12"><label for="address" class="form-label">Dirección para domicilios</label><input class="form-control" id="address"></div><div class="col-12"><label for="preferences" class="form-label">Preferencias o detalles de comida</label><textarea class="form-control" id="preferences" rows="2"></textarea></div></div><div class="form-text mt-3">El saldo pendiente se calcula desde las cuentas cerradas sin pagar.</div></div><div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-success" type="submit">Guardar cliente</button></div></form></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     (() => {
       const clientKey = 'saborUrbanoClientes';
@@ -29,7 +38,7 @@
       const clients = JSON.parse(localStorage.getItem(clientKey) || '[]');
       const accounts = JSON.parse(localStorage.getItem(accountKey) || '[]');
       const money = value => '$' + new Intl.NumberFormat('es-CO').format(value || 0);
-      const modal = document.getElementById('clientModal');
+      const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('clientModal'));
       const clientRows = document.getElementById('clientRows');
       const debtRows = document.getElementById('debtRows');
 
@@ -95,11 +104,9 @@
           document.getElementById('address').value = client.address || '';
           document.getElementById('preferences').value = client.preferences || '';
         }
-        modal.showModal();
+        modal.show();
       }
       document.getElementById('newClient').onclick = () => openForm();
-      document.getElementById('closeClientForm').onclick = () => modal.close();
-      document.getElementById('cancelClientForm').onclick = () => modal.close();
       document.getElementById('clientSearch').addEventListener('input', render);
       document.getElementById('debtFilter').addEventListener('change', render);
       document.getElementById('clientForm').addEventListener('submit', event => {
@@ -111,7 +118,7 @@
         const data = { identification, name, phone: document.getElementById('phone').value.trim(), email: document.getElementById('email').value.trim(), address: document.getElementById('address').value.trim(), preferences: document.getElementById('preferences').value.trim() };
         if (id) Object.assign(clients.find(client => String(client.id) === id), data);
         else clients.push({ id: clients.reduce((max, client) => Math.max(max, Number(client.id)), -1) + 1, ...data });
-        persistClients(); modal.close(); render();
+        persistClients(); modal.hide(); render();
       });
       render();
     })();

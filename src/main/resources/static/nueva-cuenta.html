@@ -3,47 +3,56 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nueva cuenta | Sabor Urbano</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{--ink:#18231f;--muted:#718078;--green:#176b4b;--lime:#d8f36a;--paper:#f5f7f3}
+    body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+    .navbar{background:#12251d}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#173b2c;display:grid;place-items:center;font-weight:900}
+    .eyebrow{color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .panel{border:1px solid #e4e9e2;border-radius:18px;background:#fff;box-shadow:0 8px 24px #14281d08}
+    .category-nav{display:flex;gap:.5rem;overflow:auto;padding-bottom:.3rem}.category-nav .btn{white-space:nowrap;border-radius:999px}
+    .product-card{border:1px solid #e4e9e2;border-radius:15px;background:white;height:100%;transition:.15s}.product-card:hover{border-color:#9bbbaa;transform:translateY(-2px)}
+    .cart-line{border-bottom:1px solid #edf0ec;padding:1rem 0}.cart-line:last-child{border:0}
+    .total-box{background:#f0f6ef;border-radius:14px}.btn-lime{background:var(--lime);border-color:var(--lime);color:#173b2c;font-weight:700}.paid-line{opacity:.62;background:#f7f8f6;border-radius:10px;padding:.75rem!important}.paid-line .paid-name{text-decoration:line-through}.paid-label{font-size:.72rem;color:#176b4b;font-weight:700}
+    @media(min-width:992px){.cart-sticky{position:sticky;top:1rem}}
+    .product-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem}.product-card{text-align:left;padding:1rem}.product-card strong,.product-card span{display:block}.product-price{color:var(--green);font-weight:700;margin-top:.5rem}
+  </style>
 </head>
 <body>
-  <nav>
-    <a href="/">Sabor Urbano</a>
-    <a href="/">Volver al panel</a>
-  </nav>
-  <main>
-    <header>
-      <p>Meseros · Cuenta</p>
-      <h1 id="pageTitle">Armar pedido</h1>
-      <p>Selecciona dónde va la cuenta y agrega productos.</p>
-      <p id="draftBadge">Nueva cuenta</p>
-    </header>
-    <section>
-        <section>
-          <h2>1. Cliente y atención</h2>
-          <label for="cliente">Cliente o nombre para esta cuenta *</label>
-          <input id="cliente" list="clientes" placeholder="Escribe el nombre del cliente" required>
-          <datalist id="clientes"></datalist>
-          <label for="atencion">Tipo de atención</label>
-          <input id="atencion" placeholder="Mesa, mostrador o domicilio" required>
-        </section>
-        <section>
-          <h2>2. Agrega productos</h2>
-          <p>Selecciona una categoría y pulsa un producto para agregar una unidad.</p>
-<details><summary>Fritos</summary><p>Empanadas, butifarra, torta de carne y palitos de queso.</p>
+  <nav class="navbar navbar-dark py-3"><div class="container-xl">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/"><span class="brand-mark">S</span>Sabor Urbano</a>
+    <a class="btn btn-sm btn-outline-light" href="/">← Volver al panel</a>
+  </div></nav>
+  <main class="container-xl py-4 py-lg-5">
+    <div class="d-flex justify-content-between align-items-end mb-4"><div><div class="eyebrow mb-2">Meseros · Cuenta</div><h1 class="h2 fw-bold mb-1" id="pageTitle">Armar pedido</h1><p class="text-secondary mb-0">Selecciona dónde va la cuenta y agrega productos.</p></div><span class="badge text-bg-light border rounded-pill px-3 py-2" id="draftBadge">Nueva cuenta</span></div>
+    <div class="row g-4">
+      <section class="col-lg-8">
+        <div class="panel p-3 p-lg-4 mb-4">
+          <h2 class="h5 fw-bold mb-3">1. ¿Para quién y dónde?</h2>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label fw-semibold" for="cliente">Cliente o nombre para esta cuenta <span class="text-danger">*</span></label><input class="form-control" id="cliente" list="clientes" placeholder="Busca un cliente o escribe un nombre" required><datalist id="clientes"></datalist><div class="form-text">Obligatorio. Puedes elegir un cliente registrado o escribir un nombre para esta cuenta.</div></div>
+            <div class="col-md-6"><label class="form-label fw-semibold" for="atencion">Tipo de atención</label><select class="form-select" id="atencion"><option>Elegir…</option><option>Mesa 1</option><option>Mesa 2</option><option>Mesa 3</option><option>Mostrador</option><option>Domicilio</option></select></div>
+          </div>
+        </div>
+        <div class="panel p-3 p-lg-4">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">2. Agrega productos</h2><p class="small text-secondary mb-0">Pulsa una tarjeta para agregar una unidad.</p></div></div>
+          <div class="category-nav mb-4"><a class="btn btn-success" href="#fritos">Fritos</a><a class="btn btn-outline-secondary" href="#comidas">Comidas rápidas</a><a class="btn btn-outline-secondary" href="#fuertes">Fuertes</a><a class="btn btn-outline-secondary" href="#bebidas">Bebidas</a></div>
+<section id="fritos" class="mb-4"><h2 class="h4 fw-bold mb-1">Fritos</h2><p class="small text-secondary mb-3">Empanadas, butifarra, torta de carne y palitos de queso.</p><div class="product-list">
 <button type="button" class="product-card"><strong>Empanada de papa y carne</strong> — <span>Unidad</span> — <span class="product-price">$2.000</span></button>
 <button type="button" class="product-card"><strong>Empanada de arroz y carne</strong> — <span>Unidad</span> — <span class="product-price">$2.000</span></button>
 <button type="button" class="product-card"><strong>Butifarra</strong> — <span>Unidad</span> — <span class="product-price">$1.000</span></button>
 <button type="button" class="product-card"><strong>Torta de carne</strong> — <span>Unidad</span> — <span class="product-price">$10.000</span></button>
 <button type="button" class="product-card"><strong>Pastel de pollo</strong> — <span>Unidad</span> — <span class="product-price">$3.000</span></button>
 <button type="button" class="product-card"><strong>Palito de queso</strong> — <span>Unidad</span> — <span class="product-price">$3.000</span></button>
-</details>
-<details><summary>Comidas rápidas</summary><p>Perro, hamburguesa, arepa de queso y salchipapas.</p>
+</div></section>
+<section id="comidas" class="mb-4"><h2 class="h4 fw-bold mb-1">Comidas rápidas</h2><p class="small text-secondary mb-3">Perro, hamburguesa, arepa de queso y salchipapas.</p><div class="product-list">
 <button type="button" class="product-card"><strong>Perro</strong> — <span>Unidad</span> — <span class="product-price">$11.000</span></button>
 <button type="button" class="product-card"><strong>Hamburguesa</strong> — <span>Personalizable</span> — <span class="product-price">$20.000</span></button>
 <button type="button" class="product-card"><strong>Salchipapa clásica</strong> — <span>Papa y salchicha</span> — <span class="product-price">$10.000</span></button>
 <button type="button" class="product-card"><strong>Salchipapa especial</strong> — <span>Tocineta, queso y huevos de codorniz</span> — <span class="product-price">$15.000</span></button>
 <button type="button" class="product-card"><strong>Arepa de queso</strong> — <span>Unidad</span> — <span class="product-price">$10.000</span></button>
-</details>
-<details><summary>Fuertes</summary><p>Carnes, chuzos, chorizo y picadas.</p>
+</div></section>
+<section id="fuertes" class="mb-4"><h2 class="h4 fw-bold mb-1">Fuertes</h2><p class="small text-secondary mb-3">Carnes, chuzos, chorizo y picadas.</p><div class="product-list">
 <button type="button" class="product-card"><strong>Carne asada de res</strong> — <span>Con acompañamientos</span> — <span class="product-price">$20.000</span></button>
 <button type="button" class="product-card"><strong>Carne asada de cerdo</strong> — <span>Con acompañamientos</span> — <span class="product-price">$20.000</span></button>
 <button type="button" class="product-card"><strong>Carne asada de pollo</strong> — <span>Con acompañamientos</span> — <span class="product-price">$20.000</span></button>
@@ -52,40 +61,27 @@
 <button type="button" class="product-card"><strong>Chorizo con arepa y papa</strong> — <span>Porción</span> — <span class="product-price">$10.000</span></button>
 <button type="button" class="product-card"><strong>Picada pequeña</strong> — <span>Porción</span> — <span class="product-price">$35.000</span></button>
 <button type="button" class="product-card"><strong>Picada grande</strong> — <span>Porción</span> — <span class="product-price">$55.000</span></button>
-</details>
-<details><summary>Bebidas</summary><p>Tinto, aromática, café, perico y Milo.</p>
+</div></section>
+<section id="bebidas" class="mb-4"><h2 class="h4 fw-bold mb-1">Bebidas</h2><p class="small text-secondary mb-3">Tinto, aromática, café, perico y Milo.</p><div class="product-list">
 <button type="button" class="product-card"><strong>Tinto</strong> — <span>Taza</span> — <span class="product-price">$1.000</span></button>
 <button type="button" class="product-card"><strong>Aromática</strong> — <span>Taza</span> — <span class="product-price">$1.000</span></button>
 <button type="button" class="product-card"><strong>Café</strong> — <span>Taza</span> — <span class="product-price">$2.000</span></button>
 <button type="button" class="product-card"><strong>Perico</strong> — <span>Café con leche</span> — <span class="product-price">$1.500</span></button>
 <button type="button" class="product-card"><strong>Milo</strong> — <span>Taza</span> — <span class="product-price">$3.000</span></button>
-</details><p>Precios de referencia: falta confirmar el precio de cada chuzo y otras variantes.</p>
-        </section>
-    </section>
-    <aside>
-      <h2>Pedido actual</h2>
-      <p id="itemCount">0 unidades</p>
-      <p id="accountPreview">Cuenta nueva</p>
-      <div id="cartLines"><p>Aún no has agregado productos.</p></div>
-      <p>Total <strong id="totalAmount">$0</strong></p>
-      <p>Saldo pendiente <strong id="balanceAmount">$0</strong></p>
-      <button type="button" id="payNow">Pagar ahora</button>
-      <p>Prototipo local: las cuentas se guardan en este navegador.</p>
-    </aside>
+ </div></section><div class="small text-secondary mt-3">Precios de referencia compartidos; falta confirmar el precio de cada chuzo y otras variantes.</div>
+        </div>
+      </section>
+      <aside class="col-lg-4"><div class="panel p-3 p-lg-4 cart-sticky">
+        <div class="d-flex justify-content-between align-items-center mb-2"><h2 class="h5 fw-bold mb-0">Pedido actual</h2><span class="badge rounded-pill text-bg-light" id="itemCount">0 unidades</span></div><div class="small text-secondary mb-3" id="accountPreview">Cuenta nueva</div>
+        <div id="cartLines"><div class="text-secondary small py-4 text-center">Aún no has agregado productos.</div></div>
+        <div class="total-box p-3 mt-3"><div class="d-flex justify-content-between small text-secondary"><span>Total</span><span class="fw-bold fs-5 text-dark" id="totalAmount">$0</span></div><div class="d-flex justify-content-between small text-secondary mt-2"><span>Saldo pendiente</span><span id="balanceAmount">$0</span></div></div>
+        <button class="btn btn-success btn-lg w-100 mt-3" id="saveAccount">Guardar cuenta abierta</button><button class="btn btn-outline-success w-100 mt-2" id="payNow">Pagar ahora</button><button class="btn btn-outline-danger w-100 mt-2" id="closeUnpaid">Cerrar sin pagar</button><button class="btn btn-outline-secondary w-100 mt-2" id="cancelDraft">Cancelar borrador</button>
+        <div class="small text-secondary mt-3">Prototipo local: las cuentas se guardan en este navegador.</div>
+      </div></aside>
+    </div>
   </main>
-  <dialog id="paymentModal" aria-labelledby="paymentTitle">
-    <h2 id="paymentTitle">Registrar pago</h2>
-    <button type="button" id="closePayment">Cerrar</button>
-    <p>Selecciona los productos y cantidades que se van a pagar.</p>
-    <button type="button" id="selectAllPayment">Seleccionar todo</button>
-    <div id="paymentItems"></div>
-    <p>Total seleccionado <strong id="selectedPaymentTotal">$0</strong></p>
-    <p>Forma de pago</p>
-    <label><input type="radio" name="paymentMethod" id="cashMethod" value="Efectivo" checked> Efectivo</label>
-    <label><input type="radio" name="paymentMethod" id="transferMethod" value="Transferencia"> Transferencia</label>
-    <button type="button" id="cancelPayment">Cancelar</button>
-    <button type="button" id="confirmPayment">Confirmar pago seleccionado</button>
-  </dialog>
+  <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5 fw-bold" id="paymentTitle">Registrar pago</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><div class="d-flex justify-content-between align-items-center mb-2"><p class="small text-secondary mb-0">Selecciona los productos y cantidades que se van a pagar.</p><button class="btn btn-sm btn-outline-success" id="selectAllPayment">Seleccionar todo</button></div><div id="paymentItems"></div><div class="d-flex justify-content-between fw-bold border-top pt-3 mt-3"><span>Total seleccionado</span><span id="selectedPaymentTotal">$0</span></div><div class="form-label fw-semibold mt-3">Forma de pago</div><div class="d-flex gap-4"><div class="form-check"><input class="form-check-input" type="radio" name="paymentMethod" id="cashMethod" value="Efectivo" checked><label class="form-check-label" for="cashMethod">Efectivo</label></div><div class="form-check"><input class="form-check-input" type="radio" name="paymentMethod" id="transferMethod" value="Transferencia"><label class="form-check-label" for="transferMethod">Transferencia</label></div></div></div><div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-success" id="confirmPayment">Confirmar pago seleccionado</button></div></div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     (() => {
       const money = value => '$' + new Intl.NumberFormat('es-CO').format(value);
@@ -112,24 +108,27 @@
           const addRow = (quantity, paid = false) => {
             const row = document.createElement('div');
             row.className = `cart-line ${paid ? 'paid-line' : ''}`;
-            row.innerHTML = `<div><strong class="paid-name"></strong><div class="product-info"></div><div class="line-note"></div>${paid ? '<div>PAGADO</div>' : `<label>Cantidad <input class="quantity-input" type="number" min="1" value="${quantity}"></label> <button type="button" class="remove-line">Quitar</button>`}</div><strong class="line-total"></strong>`;
+            row.innerHTML = `<div class="d-flex justify-content-between gap-2"><div><div class="fw-semibold paid-name"></div><div class="small text-secondary product-info"></div><div class="small text-muted line-note"></div>${paid ? '<div class="paid-label">PAGADO · BLOQUEADO</div>' : '<div class="d-flex align-items-center gap-2 mt-2"><button class="btn btn-sm btn-outline-secondary qty-minus" aria-label="Quitar una unidad">−</button><span class="small qty-value"></span><button class="btn btn-sm btn-outline-secondary qty-plus" aria-label="Agregar una unidad">+</button><button class="btn btn-link btn-sm p-0 text-success edit-line">Editar</button><button class="btn btn-link btn-sm p-0 text-danger remove-line">Quitar</button></div>'}</div><div class="fw-semibold text-nowrap line-total"></div></div>`;
             row.querySelector('.paid-name').textContent = item.name;
             row.querySelector('.product-info').textContent = `${quantity} × ${money(item.price)}`;
             row.querySelector('.line-note').textContent = item.note ? `Nota: ${item.note}` : '';
             row.querySelector('.line-total').textContent = money(item.price * quantity);
             if (!paid) {
-              const quantityInput = row.querySelector('.quantity-input');
-              quantityInput.min = 1;
-              quantityInput.value = pendingQty;
-              quantityInput.addEventListener('change', () => {
-                const pendingQuantity = Math.max(0, Number(quantityInput.value) || 0);
-                item.quantity = paidQty + pendingQuantity;
-                if (item.quantity === 0) items.splice(index, 1);
-                render();
-              });
-              row.querySelector('.remove-line').onclick = () => {
-                item.quantity = paidQty;
-                if (!item.quantity) items.splice(index, 1);
+              row.querySelector('.qty-value').textContent = pendingQty;
+              row.querySelector('.qty-minus').onclick = () => { item.quantity--; if (item.quantity <= paidQty) item.quantity = paidQty; if (!item.quantity) items.splice(index, 1); render(); };
+              row.querySelector('.qty-plus').onclick = () => { item.quantity++; lastProductAddedAt = new Date().toISOString(); render(); };
+              row.querySelector('.remove-line').onclick = () => { item.quantity = paidQty; if (!item.quantity) items.splice(index, 1); render(); };
+              row.querySelector('.edit-line').onclick = () => {
+                const note = prompt('Detalle o modificación del producto:', item.note || '');
+                if (note === null) return;
+                const entered = prompt('Precio unitario aplicado:', item.price);
+                if (entered === null) return;
+                const price = Number(entered);
+                if (!Number.isFinite(price) || price <= 0) { alert('El precio debe ser mayor que cero.'); return; }
+                if (paidQty) {
+                  items.splice(index + 1, 0, { name: item.name, quantity: pendingQty, price, note: note.trim(), paidQty: 0 });
+                  item.quantity = paidQty;
+                } else { item.note = note.trim(); item.price = price; }
                 render();
               };
             }
@@ -189,7 +188,7 @@
         const registeredCustomer = savedClients.find(client => client.name.toLocaleLowerCase() === customer.toLocaleLowerCase());
         if (!customer) { alert('Escribe o selecciona un cliente para esta cuenta.'); document.getElementById('cliente').focus(); return false; }
         if (!items.length) { alert('Agrega al menos un producto.'); return; }
-        if (!service) { alert('Escribe el tipo de atención, por ejemplo una mesa, mostrador o domicilio.'); document.getElementById('atencion').focus(); return; }
+        if (!service || service === 'Elegir…') { alert('Selecciona el tipo de atención o la mesa.'); document.getElementById('atencion').focus(); return; }
         if (paid < 0 || paid > total()) { alert('El pago debe estar entre cero y el total de la cuenta.'); return; }
         const accounts = JSON.parse(localStorage.getItem('saborUrbanoCuentas') || '[]');
         if (existingAccount) {
@@ -230,12 +229,19 @@
         window.location.href = '/';
         return true;
       }
+      document.getElementById('saveAccount').addEventListener('click', () => saveAccount());
+      document.getElementById('closeUnpaid').addEventListener('click', () => {
+        if (confirm('¿Cerrar esta cuenta sin registrar pago? La deuda quedará guardada y saldrá de las cuentas activas.')) saveAccount(existingAccount?.paid || 0, '', [], true);
+      });
+      document.getElementById('cancelDraft').addEventListener('click', () => {
+        if (confirm('¿Descartar el pedido actual?')) window.location.reload();
+      });
       document.getElementById('payNow').addEventListener('click', () => {
         if (!document.getElementById('cliente').value.trim()) { alert('Escribe o selecciona un cliente para esta cuenta.'); document.getElementById('cliente').focus(); return; }
         if (!items.length) { alert('Agrega al menos un producto antes de pagar.'); return; }
-        if (!document.getElementById('atencion').value.trim()) { alert('Escribe el tipo de atención, por ejemplo una mesa, mostrador o domicilio.'); document.getElementById('atencion').focus(); return; }
+        if (!document.getElementById('atencion').value || document.getElementById('atencion').value === 'Elegir…') { alert('Selecciona el tipo de atención o la mesa.'); document.getElementById('atencion').focus(); return; }
         renderPaymentChoices();
-        document.getElementById('paymentModal').showModal();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('paymentModal')).show();
       });
       function renderPaymentChoices() {
         const container = document.getElementById('paymentItems');
@@ -293,7 +299,7 @@
           window.location.href = '/';
           return;
         }
-        if (saveAccount(amount, method, allocations)) document.getElementById('paymentModal').close();
+        if (saveAccount(amount, method, allocations)) bootstrap.Modal.getOrCreateInstance(document.getElementById('paymentModal')).hide();
       });
       render();
     })();
