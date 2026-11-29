@@ -1,0 +1,12 @@
+package co.edu.universidad.restauranteapp.repositories;
+
+import co.edu.universidad.restauranteapp.models.Insumo;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface InsumoRepository extends JpaRepository<Insumo, Long> {
+    Optional<Insumo> findByNombreIgnoreCase(String nombre);
+    boolean existsByNombreIgnoreCase(String nombre);
+}

@@ -33,10 +33,9 @@
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav role-nav ms-lg-auto gap-lg-2 mt-3 mt-lg-0">
           <li class="nav-item"><a class="nav-link active" href="#meseros">Meseros</a></li>
-          <li class="nav-item"><a class="nav-link" href="#administracion">Administración</a></li>
+          <li class="nav-item"><a class="nav-link" href="/administracion.html">Administración</a></li>
           <li class="nav-item"><a class="nav-link" href="#bodega">Bodega</a></li>
         </ul>
-        <div class="d-flex align-items-center gap-2 ms-lg-4 mt-3 mt-lg-0 text-white small"><span class="rounded-circle bg-light text-success d-grid place-items-center fw-bold">M</span>María · Mesera</div>
       </div>
     </div>
   </nav>
@@ -50,54 +49,109 @@
     <div class="row g-3 mb-4">
       <div class="col-6 col-lg-3"><div class="stat-card p-3 p-lg-4 h-100"><div class="small text-secondary">Cuentas abiertas</div><div class="stat-number" id="openCount">6</div><div class="small text-success">2 con saldo pendiente</div></div></div>
       <div class="col-6 col-lg-3"><div class="stat-card p-3 p-lg-4 h-100"><div class="small text-secondary">Por cobrar</div><div class="stat-number" id="dueTotal">$84.000</div><div class="small text-secondary">Entre todas las cuentas</div></div></div>
-      <div class="col-6 col-lg-3"><div class="stat-card p-3 p-lg-4 h-100"><div class="small text-secondary">Pedidos en preparación</div><div class="stat-number">3</div><div class="small text-secondary">Actualizado ahora</div></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card p-3 p-lg-4 h-100"><div class="small text-secondary">Pedidos en preparación</div><div class="stat-number" id="preparingCount">0</div><div class="small text-secondary">Según el estado del pedido</div></div></div>
       <div class="col-6 col-lg-3"><div class="stat-card p-3 p-lg-4 h-100"><div class="small text-secondary">Alertas de bodega</div><div class="stat-number">2</div><div class="small text-warning">Insumos por revisar</div></div></div>
     </div>
 
     <div class="row g-4">
       <section class="col-lg-8" id="meseros">
         <div class="panel p-3 p-lg-4">
-          <div class="d-flex justify-content-between align-items-center mb-3"><div><h2 class="h5 fw-bold mb-1">Cuentas activas</h2><div class="small text-secondary">Abrir una cuenta para ver sus productos y pagos</div></div><a class="small text-success fw-semibold" href="#cuentas">Ver todas</a></div>
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">Cuentas activas</h2><div class="small text-secondary">Filtra por estado o abre una cuenta para ver sus productos y pagos.</div></div><select class="form-select form-select-sm" id="statusFilter" aria-label="Filtrar cuentas por estado" style="max-width:220px"><option value="Todos">Todos los estados</option><option>Pendiente</option><option>En preparación</option><option>Listo</option><option>Entregado</option><option>Cancelado</option></select></div>
           <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr class="small text-secondary"><th>Cuenta</th><th>Cliente</th><th>Estado</th><th class="text-end">Saldo</th><th></th></tr></thead><tbody id="accountRows">
           </tbody></table></div>
         </div>
       </section>
       <aside class="col-lg-4">
         <div class="panel p-3 p-lg-4 mb-3"><h2 class="h5 fw-bold mb-3">Accesos rápidos</h2><div class="row g-2">
-          <div class="col-6"><a class="action-tile" href="#cuenta"><div class="tile-icon">＋</div><div class="fw-semibold">Nueva cuenta</div><div class="small text-secondary">Tomar un pedido</div></a></div>
-          <div class="col-6"><a class="action-tile" href="#pagos"><div class="tile-icon">$</div><div class="fw-semibold">Registrar pago</div><div class="small text-secondary">Total o parcial</div></a></div>
+          <div class="col-6"><a class="action-tile" href="/administracion.html"><div class="tile-icon">A</div><div class="fw-semibold">Administración</div><div class="small text-secondary">Ventas y ganancias</div></a></div>
+          <div class="col-6"><a class="action-tile" href="/bodega.html"><div class="tile-icon">B</div><div class="fw-semibold">Bodega</div><div class="small text-secondary">Insumos y recetas</div></a></div>
         </div></div>
         <div class="role-note small"><strong>Roles propuestos</strong><br>La guía menciona administrador y empleado; “mesero” y “bodega” son una adaptación del proyecto, no roles obligatorios del documento.</div>
       </aside>
     </div>
 
-    <section class="mt-4" id="administracion"><div class="panel p-3 p-lg-4"><div class="eyebrow mb-2">Administración</div><h2 class="h5 fw-bold">Catálogo y clientes</h2><p class="text-secondary">Accesos para gestionar productos, precios y clientes.</p><a class="btn btn-outline-success" href="/clientes.html">Abrir clientes y cuentas pendientes</a></div></section>
-    <section class="mt-3" id="bodega"><div class="panel p-3 p-lg-4"><div class="eyebrow mb-2">Bodega · ampliación del proyecto</div><h2 class="h5 fw-bold">Insumos y existencias</h2><p class="text-secondary mb-0">Sección prevista para compras e inventario. El control por ingredientes no aparece como requisito explícito en la guía.</p></div></section>
-    <p class="small text-secondary mt-4 mb-0">Boceto estático: los botones y enlaces son solo visuales por ahora.</p>
-  </main></div>
+    <section class="mt-4" id="administracion"><div class="panel p-3 p-lg-4"><div class="eyebrow mb-2">Administración</div><h2 class="h5 fw-bold">Gestión del negocio</h2><p class="text-secondary">Revisa ventas, gastos y ganancias estimadas, además de administrar clientes.</p><a class="btn btn-success me-2 mb-2" href="/administracion.html">Abrir administración</a><a class="btn btn-outline-success mb-2" href="/clientes.html">Abrir clientes y cuentas pendientes</a></div></section>
+    <section class="mt-3" id="bodega"><div class="panel p-3 p-lg-4"><div class="eyebrow mb-2">Bodega · ampliación del proyecto</div><h2 class="h5 fw-bold">Insumos y existencias</h2><p class="text-secondary">Registra compras y pérdidas de ingredientes.</p><a class="btn btn-outline-success" href="/bodega.html">Abrir bodega</a></div></section>
+    <p class="small text-secondary mt-4 mb-0">Las cuentas activas se consultan desde MySQL.</p>
+  </main>
+  <div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountModalTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5 fw-bold" id="accountModalTitle">Detalle de cuenta</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><div class="small text-secondary mb-3" id="accountMeta"></div><div id="accountDetailLines"></div><hr><div class="d-flex justify-content-between"><span>Total</span><strong id="detailTotal"></strong></div><div class="d-flex justify-content-between"><span>Pagado</span><span id="detailPaid"></span></div><div class="d-flex justify-content-between"><span>Saldo pendiente</span><strong id="detailBalance"></strong></div></div><div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button></div></div></div></div>
   <script>
     (() => {
-      try {
-        const accounts = JSON.parse(localStorage.getItem('saborUrbanoCuentas') || '[]');
-        const rows = document.getElementById('accountRows');
-        const money = value => '$' + new Intl.NumberFormat('es-CO').format(value);
-        const openAccounts = accounts.filter(account => account.balance > 0 && account.accountState !== 'Cerrada sin pagar');
-        [...openAccounts].reverse().forEach(account => {
+      const endpoint = '/api/pedidos';
+      const rows = document.getElementById('accountRows');
+      const money = value => '$' + new Intl.NumberFormat('es-CO').format(Number(value) || 0);
+      let accounts = [];
+      const localDateTime = value => value ? String(value).replace(/Z$/, '') : new Date().toISOString().replace(/Z$/, '');
+      async function readError(response) {
+        const problem = await response.json().catch(() => ({}));
+        return problem.detail || problem.message || problem.title || `Error ${response.status}`;
+      }
+      async function loadDatabaseAccounts() {
+        const [ordersResponse, productsResponse] = await Promise.all([fetch(endpoint), fetch('/api/productos')]);
+        if (!ordersResponse.ok) throw new Error(await readError(ordersResponse));
+        if (!productsResponse.ok) throw new Error(await readError(productsResponse));
+        let orders = await ordersResponse.json();
+        const products = await productsResponse.json();
+        const existingReferences = new Set(orders.map(order => order.referenciaLocal).filter(Boolean));
+        const productByName = new Map(products.map(product => [product.nombre.toLocaleLowerCase(), product]));
+        const localAccounts = JSON.parse(localStorage.getItem('saborUrbanoCuentas') || '[]');
+        for (const old of localAccounts) {
+          const reference = old.referenciaLocal || `legacy:${old.number}`;
+          if (existingReferences.has(reference)) continue;
+          const lines = (old.lines || []).map(line => {
+            const product = productByName.get(String(line.name).toLocaleLowerCase());
+            if (!product) throw new Error(`El producto «${line.name}» de una cuenta anterior ya no está registrado.`);
+            return { productoCodigo: product.codigo, nombre: line.name, categoria: product.categoria.nombre,
+              cantidad: Number(line.quantity), cantidadPagada: Number(line.paidQty || 0), precioUnitario: Number(line.price), nota: line.note || '' };
+          });
+          if (!lines.length) continue;
+          const createdAt = localDateTime(old.createdAt);
+          const request = {
+            referenciaLocal: reference, cliente: old.customer || 'Cliente ocasional', clienteCodigo: old.customerId || null,
+            servicio: old.service || 'Mostrador', estadoCuenta: old.accountState || 'Activa',
+            estadoPedido: old.orderStatus || 'Pendiente', pagado: Number(old.paid || 0),
+            fechaCreacion: createdAt, fechaUltimoProducto: localDateTime(old.lastProductAt || old.createdAt),
+            fechaCierre: old.closedAt ? localDateTime(old.closedAt) : null, lineas: lines,
+            pagos: (old.payments || []).map(payment => ({ amount: Number(payment.amount), method: payment.method || 'Efectivo', date: localDateTime(payment.date || old.createdAt) }))
+          };
+          const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request) });
+          if (!response.ok) throw new Error(`No se pudo migrar la cuenta ${old.number}: ${await readError(response)}`);
+          const saved = await response.json();
+          existingReferences.add(reference);
+          const oldIndex = localAccounts.findIndex(item => String(item.number) === String(old.number));
+          if (oldIndex >= 0) localAccounts[oldIndex] = saved;
+        }
+        localStorage.setItem('saborUrbanoCuentas', JSON.stringify(localAccounts));
+        const finalResponse = await fetch(endpoint);
+        if (!finalResponse.ok) throw new Error(await readError(finalResponse));
+        orders = await finalResponse.json();
+        return orders;
+      }
+      const openAccounts = () => accounts.filter(account => Number(account.balance) > 0 && account.accountState !== 'Cerrada sin pagar');
+      const renderAccounts = () => {
+        rows.replaceChildren();
+        const active = openAccounts();
+        const selectedStatus = document.getElementById('statusFilter').value;
+        const visible = active.filter(account => selectedStatus === 'Todos' || (account.orderStatus || 'Pendiente') === selectedStatus);
+        [...visible].forEach(account => {
           const row = document.createElement('tr');
           row.innerHTML = '<td class="fw-semibold"></td><td></td><td><span class="badge badge-open rounded-pill"></span></td><td class="text-end fw-semibold"></td><td class="text-end"></td>';
           row.cells[0].textContent = `#${String(account.number).padStart(4, '0')} · ${account.service}`;
           row.cells[1].textContent = account.customer;
-          row.cells[2].querySelector('span').textContent = account.status === 'Pago parcial' ? 'Parcial' : 'Abierta';
+          row.cells[2].querySelector('span').textContent = account.orderStatus || 'Pendiente';
           row.cells[3].textContent = money(account.balance);
           row.cells[4].innerHTML = `<a class="btn btn-sm btn-outline-secondary" href="nueva-cuenta.html?cuenta=${encodeURIComponent(account.number)}">Abrir</a>`;
-          rows.prepend(row);
+          rows.append(row);
         });
-        document.getElementById('openCount').textContent = 6 + openAccounts.length;
-        document.getElementById('dueTotal').textContent = money(84000 + openAccounts.reduce((sum, account) => sum + account.balance, 0));
-        if (!openAccounts.length) rows.innerHTML = '<tr><td colspan="5" class="text-center text-secondary py-4">Todavía no hay cuentas guardadas. Pulsa “Nueva cuenta” para comenzar.</td></tr>';
-        document.getElementById('openCount').textContent = openAccounts.length;
-        document.getElementById('dueTotal').textContent = money(openAccounts.reduce((sum, account) => sum + account.balance, 0));
-      } catch (error) { console.warn('No se pudieron leer las cuentas locales.', error); }
+        if (!visible.length) rows.innerHTML = `<tr><td colspan="5" class="text-center text-secondary py-4">${active.length ? 'No hay cuentas activas con ese estado.' : 'Todavía no hay cuentas guardadas. Pulsa “Nueva cuenta” para comenzar.'}</td></tr>`;
+        document.getElementById('openCount').textContent = active.length;
+        document.getElementById('dueTotal').textContent = money(active.reduce((sum, account) => sum + Number(account.balance), 0));
+        document.getElementById('preparingCount').textContent = accounts.filter(account => account.orderStatus === 'En preparación' && Number(account.balance) > 0).length;
+      };
+      document.getElementById('statusFilter').addEventListener('change', renderAccounts);
+      loadDatabaseAccounts().then(result => { accounts = result; renderAccounts(); }).catch(error => {
+        rows.innerHTML = `<tr><td colspan="5" class="text-center text-danger py-4">No se pudieron cargar las cuentas desde MySQL: ${error.message}</td></tr>`;
+      });
     })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

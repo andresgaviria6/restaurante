@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso | Sabor Urbano</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{--ink:#18231f;--green:#176b4b;--lime:#d8f36a;--paper:#f5f7f3}
+    body{min-height:100vh;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:var(--lime);color:#173b2c;display:grid;place-items:center;font-weight:900}
+    .panel{width:min(100% - 2rem,430px);border:1px solid #e4e9e2;border-radius:20px;background:#fff;box-shadow:0 12px 36px #14281d0c}
+  </style>
+</head>
+<body>
+  <main class="panel p-4 p-md-5">
+    <div class="d-flex align-items-center gap-2 mb-4"><span class="brand-mark">S</span><span class="fw-bold">Sabor Urbano</span></div>
+    <div class="small text-success fw-bold text-uppercase mb-2">Acceso protegido</div>
+    <h1 class="h3 fw-bold" id="title">Ingresa tu contraseña</h1>
+    <p class="text-secondary" id="description">Escribe la contraseña del área para continuar.</p>
+    <form id="accessForm"><label for="password" class="form-label fw-semibold">Contraseña</label><input id="password" class="form-control form-control-lg" type="password" autocomplete="current-password" required autofocus><div id="error" class="small text-danger mt-2" role="alert"></div><button class="btn btn-success btn-lg w-100 mt-3" id="submit" type="submit">Continuar</button></form>
+    <a class="btn btn-link w-100 mt-2 text-secondary" href="/">Volver al panel</a>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const area = params.get('area') === 'bodega' ? 'bodega' : 'administracion';
+      const destino = params.get('destino') || (area === 'bodega' ? '/bodega.html' : '/administracion.html');
+      document.getElementById('title').textContent = area === 'bodega' ? 'Acceso a Bodega' : 'Acceso a Administración';
+      document.getElementById('description').textContent = `Ingresa la contraseña de ${area === 'bodega' ? 'Bodega' : 'Administración'} para continuar.`;
+      document.getElementById('accessForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = document.getElementById('submit'); button.disabled = true;
+        document.getElementById('error').textContent = '';
+        try {
+          const response = await fetch('/api/acceso/ingresar', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({area, destino, contrasena:document.getElementById('password').value}) });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.message || 'No se pudo validar la contraseña.');
+          location.href = result.destino;
+        } catch (error) { document.getElementById('error').textContent = error.message; document.getElementById('password').select(); }
+        finally { button.disabled = false; }
+      });
+    })();
+  </script>
+</body>
+</html>

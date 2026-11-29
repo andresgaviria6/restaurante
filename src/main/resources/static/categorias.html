@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categorías | RestauranteApp</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{--ink:#18231f;--green:#176b4b;--lime:#d8f36a;--paper:#f5f7f3}
+    body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+    .navbar{background:#12251d}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#173b2c;display:grid;place-items:center;font-weight:900}
+    .panel{border:1px solid #e4e9e2;border-radius:18px;background:#fff;box-shadow:0 8px 24px #14281d08}
+    .eyebrow{color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .table>:not(caption)>*>*{padding:.9rem .75rem}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark py-3"><div class="container-xl"><a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/"><span class="brand-mark">S</span>RestauranteApp</a><a class="btn btn-sm btn-outline-light" href="/bodega.html">← Volver a bodega</a></div></nav>
+  <main class="container-xl py-4 py-lg-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+      <div><div class="eyebrow mb-2">Administración · Catálogo</div><h1 class="h2 fw-bold mb-1">Categorías</h1><p class="text-secondary mb-0">Organiza los productos del menú y activa o desactiva sus categorías.</p></div>
+      <button class="btn btn-success rounded-3 px-4" id="newCategory">＋ Registrar categoría</button>
+    </div>
+    <div id="message" class="alert d-none" role="status"></div>
+    <section class="panel p-3 p-lg-4">
+      <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr class="small text-secondary"><th>Código</th><th>Nombre</th><th>Descripción</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead><tbody id="categoryRows"></tbody></table></div>
+      <div id="emptyCategories" class="text-center text-secondary py-4 d-none">Todavía no hay categorías. Registra la primera para comenzar.</div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="categoryForm">
+      <div class="modal-header"><h2 class="modal-title fs-5 fw-bold" id="categoryModalTitle">Registrar categoría</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-body"><input type="hidden" id="categoryId"><div class="mb-3"><label class="form-label" for="categoryName">Nombre *</label><input class="form-control" id="categoryName" maxlength="100" required></div><div class="mb-3"><label class="form-label" for="categoryDescription">Descripción</label><textarea class="form-control" id="categoryDescription" maxlength="255" rows="3"></textarea></div><div class="form-check"><input class="form-check-input" id="categoryActive" type="checkbox" checked><label class="form-check-label" for="categoryActive">Categoría activa</label></div></div>
+      <div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-success" type="submit">Guardar categoría</button></div>
+    </form></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (() => {
+      const endpoint = '/api/categorias';
+      const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('categoryModal'));
+      const rows = document.getElementById('categoryRows');
+      const empty = document.getElementById('emptyCategories');
+      const message = document.getElementById('message');
+      let categories = [];
+
+      function showMessage(text, type = 'success') {
+        message.textContent = text;
+        message.className = `alert alert-${type}`;
+      }
+      async function errorMessage(response) {
+        const payload = await response.json().catch(() => ({}));
+        return payload.detail || payload.message || payload.title || `No se pudo completar la operación (${response.status}).`;
+      }
+      async function loadCategories() {
+        try {
+          const response = await fetch(endpoint);
+          if (!response.ok) throw new Error(await errorMessage(response));
+          categories = await response.json();
+          render();
+        } catch (error) {
+          showMessage(`No se pudieron cargar las categorías: ${error.message}`, 'danger');
+        }
+      }
+      function render() {
+        rows.replaceChildren();
+        categories.forEach(category => {
+          const row = document.createElement('tr');
+          row.innerHTML = '<td></td><td class="fw-semibold"></td><td></td><td></td><td class="text-end text-nowrap"></td>';
+          row.cells[0].textContent = category.codigo;
+          row.cells[1].textContent = category.nombre;
+          row.cells[2].textContent = category.descripcion || '—';
+          row.cells[3].innerHTML = category.activa ? '<span class="badge text-bg-success">Activa</span>' : '<span class="badge text-bg-secondary">Inactiva</span>';
+          const edit = document.createElement('button');
+          edit.className = 'btn btn-sm btn-outline-success me-1'; edit.textContent = 'Editar';
+          edit.onclick = () => openEdit(category);
+          row.cells[4].append(edit);
+          if (category.activa) {
+            const deactivate = document.createElement('button');
+            deactivate.className = 'btn btn-sm btn-outline-danger'; deactivate.textContent = 'Desactivar';
+            deactivate.onclick = () => deactivateCategory(category);
+            row.cells[4].append(deactivate);
+          }
+          rows.append(row);
+        });
+        empty.classList.toggle('d-none', categories.length > 0);
+      }
+      function openEdit(category) {
+        document.getElementById('categoryId').value = category.codigo;
+        document.getElementById('categoryName').value = category.nombre;
+        document.getElementById('categoryDescription').value = category.descripcion || '';
+        document.getElementById('categoryActive').checked = category.activa;
+        document.getElementById('categoryModalTitle').textContent = 'Editar categoría';
+        modal.show();
+      }
+      async function deactivateCategory(category) {
+        if (!confirm(`¿Desactivar la categoría “${category.nombre}”?`)) return;
+        try {
+          const response = await fetch(`${endpoint}/${category.codigo}`, { method: 'DELETE' });
+          if (!response.ok) throw new Error(await errorMessage(response));
+          showMessage('Categoría desactivada.');
+          await loadCategories();
+        } catch (error) {
+          showMessage(error.message, 'danger');
+        }
+      }
+      document.getElementById('newCategory').onclick = () => {
+        document.getElementById('categoryForm').reset();
+        document.getElementById('categoryId').value = '';
+        document.getElementById('categoryActive').checked = true;
+        document.getElementById('categoryModalTitle').textContent = 'Registrar categoría';
+        modal.show();
+      };
+      document.getElementById('categoryForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const id = document.getElementById('categoryId').value;
+        const body = {
+          nombre: document.getElementById('categoryName').value.trim(),
+          descripcion: document.getElementById('categoryDescription').value.trim(),
+          activa: document.getElementById('categoryActive').checked
+        };
+        try {
+          const response = await fetch(id ? `${endpoint}/${id}` : endpoint, {
+            method: id ? 'PUT' : 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          if (!response.ok) throw new Error(await errorMessage(response));
+          modal.hide();
+          showMessage(id ? 'Categoría actualizada.' : 'Categoría registrada.');
+          await loadCategories();
+        } catch (error) {
+          showMessage(error.message, 'danger');
+        }
+      });
+      loadCategories();
+    })();
+  </script>
+</body>
+</html>

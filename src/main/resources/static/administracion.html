@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración | Sabor Urbano</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{--ink:#18231f;--green:#176b4b;--lime:#d8f36a;--paper:#f5f7f3}
+    body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.navbar{background:#12251d}
+    .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#173b2c;display:grid;place-items:center;font-weight:900}
+    .panel,.stat-card{border:1px solid #e4e9e2;border-radius:18px;background:#fff;box-shadow:0 8px 24px #14281d08}.eyebrow{color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .stat-number{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}.table>:not(caption)>*>*{padding:.8rem .7rem}.hint{background:#edf5ee;border-left:4px solid var(--green);border-radius:10px;padding:1rem}
+    @media(max-width:575px){.stat-number{font-size:1.35rem}}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark py-3"><div class="container-xl"><a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/"><span class="brand-mark">S</span>Sabor Urbano</a><div class="d-flex gap-2"><a class="btn btn-sm btn-outline-light" href="/">← Volver al panel</a><a class="btn btn-sm btn-outline-light" href="/api/acceso/salir">Salir</a></div></div></nav>
+  <main class="container-xl py-4 py-lg-5">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4"><div><div class="eyebrow mb-2">Administración</div><h1 class="h2 fw-bold mb-1">Ventas, gastos y ganancias</h1><p class="text-secondary mb-0">Consulta el movimiento del negocio por un rango de fechas.</p></div><div class="d-flex flex-wrap align-items-end gap-2"><div><label class="form-label small fw-semibold mb-1" for="dateFrom">Desde</label><input class="form-control" type="date" id="dateFrom"></div><div><label class="form-label small fw-semibold mb-1" for="dateTo">Hasta</label><input class="form-control" type="date" id="dateTo"></div><button class="btn btn-success" id="applyDates">Actualizar</button></div></div>
+    <div id="adminDataStatus" class="small text-secondary mb-3" role="status">Cargando información de MySQL…</div>
+
+    <section class="panel p-3 p-lg-4 mb-4">
+      <h2 class="h5 fw-bold mb-1">Contraseñas de acceso</h2>
+      <p class="small text-secondary">Confirma la contraseña actual de Administración y escribe solo las contraseñas que quieras cambiar.</p>
+      <form id="passwordForm" class="row g-3 align-items-end">
+        <div class="col-md-4"><label class="form-label small fw-semibold" for="currentAdminPassword">Contraseña actual de Administración</label><input class="form-control" id="currentAdminPassword" type="password" autocomplete="current-password" required></div>
+        <div class="col-md-4"><label class="form-label small fw-semibold" for="newAdminPassword">Nueva contraseña de Administración</label><input class="form-control" id="newAdminPassword" type="password" minlength="4" autocomplete="new-password" placeholder="Déjala vacía para conservarla"></div>
+        <div class="col-md-4"><label class="form-label small fw-semibold" for="confirmAdminPassword">Confirmar nueva contraseña de Administración</label><input class="form-control" id="confirmAdminPassword" type="password" minlength="4" autocomplete="new-password"></div>
+        <div class="col-md-4"><label class="form-label small fw-semibold" for="newBodegaPassword">Nueva contraseña de Bodega</label><input class="form-control" id="newBodegaPassword" type="password" minlength="4" autocomplete="new-password" placeholder="Déjala vacía para conservarla"></div>
+        <div class="col-md-4"><label class="form-label small fw-semibold" for="confirmBodegaPassword">Confirmar nueva contraseña de Bodega</label><input class="form-control" id="confirmBodegaPassword" type="password" minlength="4" autocomplete="new-password"></div>
+        <div class="col-md-4"><button class="btn btn-success w-100" type="submit">Guardar contraseñas</button><div id="passwordStatus" class="small mt-2" role="status"></div></div>
+      </form>
+    </section>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-xl-4"><div class="stat-card p-3 p-lg-4 h-100"><div class="small text-secondary">Ventas generadas</div><div class="stat-number" id="salesTotal">$0</div><div class="small text-secondary">Cuentas cerradas en el periodo</div></div></div>
+      <div class="col-6 col-xl-4"><div class="stat-card p-3 p-lg-4 h-100"><div class="small text-secondary">Dinero recibido</div><div class="stat-number" id="cashTotal">$0</div><div class="small text-secondary">Pagos registrados en el periodo</div></div></div>
+      <div class="col-6 col-xl-4"><div class="stat-card p-3 p-lg-4 h-100"><div class="small text-secondary">Por cobrar de cuentas cerradas</div><div class="stat-number" id="receivableTotal">$0</div><div class="small text-secondary">Deuda generada en el periodo</div></div></div>
+      <div class="col-6 col-xl-4"><div class="stat-card p-3 p-lg-4 h-100"><div class="small text-secondary">Costo estimado de productos</div><div class="stat-number" id="productCostTotal">$0</div><div class="small text-secondary">Según recetas e insumos registrados</div></div></div>
+      <div class="col-6 col-xl-4"><div class="stat-card p-3 p-lg-4 h-100"><div class="small text-secondary">Gastos del periodo</div><div class="stat-number" id="expenseTotal">$0</div><div class="small text-secondary">Gastos fijos y otros gastos</div></div></div>
+      <div class="col-6 col-xl-4"><div class="stat-card p-3 p-lg-4 h-100"><div class="small text-secondary">Ganancia neta estimada</div><div class="stat-number" id="netTotal">$0</div><div class="small text-secondary">Ventas − costo de productos − gastos</div></div></div>
+    </div>
+
+    <div class="hint small mb-4"><strong>Cómo leer el resumen:</strong> las ventas cerradas sin pago cuentan como venta generada y como saldo por cobrar, pero no como dinero recibido. La ganancia es estimada; depende de que las recetas y costos estén registrados. El costo usa el costo promedio de cada insumo en Bodega.</div>
+
+    <section class="panel p-3 p-lg-4 mb-4"><div class="mb-3"><h2 class="h5 fw-bold mb-1">Ventas y ganancia por producto</h2><p class="small text-secondary mb-0">El precio refleja el valor usado en cada cuenta, incluidas modificaciones manuales.</p></div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr class="small text-secondary"><th>Producto</th><th class="text-end">Unidades</th><th class="text-end">Ventas</th><th class="text-end">Costo estimado</th><th class="text-end">Ganancia estimada</th></tr></thead><tbody id="productRows"></tbody></table></div><div class="text-center small text-secondary py-3 d-none" id="emptyProducts">No hay cuentas cerradas en este rango de fechas.</div></section>
+
+    <div class="row g-4 mb-4">
+      <section class="col-lg-6"><div class="panel p-3 p-lg-4 h-100"><div class="d-flex justify-content-between align-items-start gap-3 mb-3"><div><h2 class="h5 fw-bold mb-1">Gasto fijo mensual</h2><p class="small text-secondary mb-0">Se incluye automáticamente en cada mes desde su registro.</p></div><span class="badge text-bg-success">Mensual</span></div><form id="fixedExpenseForm" class="row g-2 align-items-end"><div class="col-7"><label class="form-label small fw-semibold" for="fixedExpenseName">Concepto</label><input class="form-control" id="fixedExpenseName" required></div><div class="col-5"><label class="form-label small fw-semibold" for="fixedExpenseAmount">Valor mensual</label><div class="input-group"><span class="input-group-text">$</span><input class="form-control" id="fixedExpenseAmount" type="number" min="0" step="1000" required></div></div><div class="col-12"><button class="btn btn-success" type="submit">Guardar gasto fijo</button><span class="small text-secondary ms-2" id="fixedExpensePeriod"></span></div></form></div></section>
+      <section class="col-lg-6"><div class="panel p-3 p-lg-4 h-100"><div class="mb-3"><h2 class="h5 fw-bold mb-1">Registrar otro gasto</h2><p class="small text-secondary mb-0">Para compras o salidas que no sean el gasto fijo mensual.</p></div><form id="otherExpenseForm" class="row g-2 align-items-end"><div class="col-md-5"><label class="form-label small fw-semibold" for="otherExpenseName">Concepto</label><input class="form-control" id="otherExpenseName" placeholder="Ej. reparación" required></div><div class="col-6 col-md-4"><label class="form-label small fw-semibold" for="otherExpenseAmount">Valor</label><div class="input-group"><span class="input-group-text">$</span><input class="form-control" id="otherExpenseAmount" type="number" min="1" step="1000" required></div></div><div class="col-6 col-md-3"><label class="form-label small fw-semibold" for="otherExpenseDate">Fecha</label><input class="form-control" id="otherExpenseDate" type="date" required></div><div class="col-12"><button class="btn btn-outline-success" type="submit">＋ Agregar gasto</button></div></form></div></section>
+    </div>
+
+    <section class="panel p-3 p-lg-4"><div class="mb-3"><h2 class="h5 fw-bold mb-1">Gastos incluidos en el rango</h2><p class="small text-secondary mb-0">El gasto fijo se distribuye proporcionalmente cuando el rango cubre solo parte de un mes.</p></div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr class="small text-secondary"><th>Fecha / periodo</th><th>Concepto</th><th class="text-end">Valor</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div><div class="text-center small text-secondary py-3 d-none" id="emptyExpenses">No hay otros gastos registrados en este rango.</div></section>
+  </main>
+  <script src="/catalogo.js"></script>
+  <script>
+    (() => {
+      const accountKey = 'saborUrbanoCuentas';
+      const fixedKey = 'saborUrbanoGastosFijos';
+      const otherKey = 'saborUrbanoOtrosGastos';
+      const recipeKey = 'saborUrbanoRecetas';
+      const ingredientKey = 'saborUrbanoInsumos';
+      const money = value => '$' + new Intl.NumberFormat('es-CO').format(Math.round(value || 0));
+      const localIso = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+      const monthIso = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`;
+      const today = new Date();
+      const firstOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+      let orderData = JSON.parse(localStorage.getItem(accountKey) || '[]');
+      const accounts = () => orderData;
+      let fixedExpenses = JSON.parse(localStorage.getItem(fixedKey) || 'null');
+      let otherExpenses = JSON.parse(localStorage.getItem(otherKey) || '[]');
+      let products = RestauranteCatalogo.getProducts();
+      let recipes = JSON.parse(localStorage.getItem(recipeKey) || '{}');
+      let ingredients = JSON.parse(localStorage.getItem(ingredientKey) || '[]');
+      async function loadDatabaseData() {
+        const endpoints = ['/api/pedidos', '/api/productos', '/api/recetas', '/api/insumos'];
+        const responses = await Promise.all(endpoints.map(url => fetch(url, { cache: 'no-store' })));
+        for (const response of responses) {
+          if (!response.ok) throw new Error(`No se pudieron cargar los datos del servidor (${response.status}).`);
+        }
+        const [orders, productData, recipeData, ingredientData] = await Promise.all(responses.map(response => response.json()));
+        orderData = orders;
+        products = productData.map(product => ({ id:product.codigo, name:product.nombre, category:product.categoria.nombre,
+          description:product.descripcion || '', price:Number(product.precioEstandar), active:true, available:product.disponible }));
+        recipes = {};
+        recipeData.forEach(line => { (recipes[String(line.productoCodigo)] ||= []).push({ ingredientId:line.insumoCodigo, quantity:Number(line.cantidad) }); });
+        ingredients = ingredientData.filter(item => item.activo).map(item => ({ id:item.codigo, name:item.nombre, unit:item.unidad,
+          minimumStock:Number(item.stockMinimo), stock:Number(item.existencia), averageCost:Number(item.costoPromedio) }));
+        localStorage.setItem(accountKey, JSON.stringify(orderData));
+        RestauranteCatalogo.saveProducts(products);
+        localStorage.setItem(recipeKey, JSON.stringify(recipes));
+        localStorage.setItem(ingredientKey, JSON.stringify(ingredients));
+        const status = document.getElementById('adminDataStatus');
+        status.textContent = `Datos cargados desde MySQL · ${orderData.length} cuentas · ${ingredients.length} insumos`;
+        status.className = 'small text-success mb-3';
+      }
+      if (!fixedExpenses) {
+        fixedExpenses = [{ id:'arriendo-servicios', name:'Arriendo y servicios', history:[{ effectiveMonth:monthIso(firstOfMonth), amount:250000 }] }];
+        localStorage.setItem(fixedKey, JSON.stringify(fixedExpenses));
+      }
+      document.getElementById('dateFrom').value = localIso(firstOfMonth);
+      document.getElementById('dateTo').value = localIso(today);
+      document.getElementById('otherExpenseDate').value = localIso(today);
+
+      function getClosedAt(account) {
+        return account.closedAt || account.updatedAt || account.createdAt || account.lastProductAt || null;
+      }
+      function inRange(dateValue, from, to) {
+        if (!dateValue) return false;
+        const date = new Date(dateValue);
+        return !Number.isNaN(date.getTime()) && date >= from && date <= to;
+      }
+      function isClosed(account) {
+        return String(account.accountState || '').startsWith('Cerrada') || (account.balance === 0 && account.status === 'Pagada');
+      }
+      function estimatedLineCost(line) {
+        if (Number.isFinite(Number(line.costTotalSnapshot))) return { amount:Number(line.costTotalSnapshot), estimated:false };
+        const product = products.find(item => String(item.id) === String(line.productId)) || products.find(item => item.name.toLocaleLowerCase() === String(line.name).toLocaleLowerCase());
+        const recipe = product ? recipes[String(product.id)] || recipes[product.name] : null;
+        if (!recipe?.length) return null;
+        let unitCost = 0;
+        for (const part of recipe) {
+          const ingredient = ingredients.find(item => String(item.id) === String(part.ingredientId));
+          if (!ingredient || !Number(ingredient.averageCost)) return null;
+          unitCost += Number(part.quantity) * Number(ingredient.averageCost);
+        }
+        return { amount:unitCost * Number(line.quantity || 0), estimated:true };
+      }
+      function monthStart(month) {
+        const [year, monthNumber] = month.split('-').map(Number);
+        return new Date(year, monthNumber - 1, 1);
+      }
+      function amountForMonth(expense, month) {
+        const history = [...expense.history].filter(entry => entry.effectiveMonth <= month).sort((a,b) => a.effectiveMonth.localeCompare(b.effectiveMonth));
+        return history.length ? Number(history[history.length - 1].amount) : 0;
+      }
+      function render() {
+        const from = new Date(`${document.getElementById('dateFrom').value}T00:00:00`);
+        const to = new Date(`${document.getElementById('dateTo').value}T23:59:59.999`);
+        if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime()) || from > to) { alert('Revisa el rango de fechas.'); return; }
+        const closedAccounts = accounts().filter(account => isClosed(account) && inRange(getClosedAt(account), from, to));
+        const rowsByProduct = new Map();
+        let salesTotal = 0;
+        let productCostTotal = 0;
+        let allCostsKnown = true;
+        let receivableTotal = 0;
+        closedAccounts.forEach(account => {
+          receivableTotal += Number(account.balance || 0);
+          (account.lines || []).forEach(line => {
+            const quantity = Number(line.quantity || 0);
+            const revenue = Number(line.price || 0) * quantity;
+            const cost = estimatedLineCost(line);
+            salesTotal += revenue;
+            if (!cost) allCostsKnown = false;
+            const record = rowsByProduct.get(line.name) || { name:line.name, quantity:0, revenue:0, cost:0, costKnown:true };
+            record.quantity += quantity; record.revenue += revenue;
+            if (cost) { record.cost += cost.amount; productCostTotal += cost.amount; }
+            else record.costKnown = false;
+            rowsByProduct.set(line.name, record);
+          });
+        });
+        let cashTotal = 0;
+        accounts().forEach(account => {
+          (account.payments || []).forEach(payment => { if (inRange(payment.date, from, to)) cashTotal += Number(payment.amount || 0); });
+          if (!(account.payments || []).length && account.status === 'Pagada' && isClosed(account) && inRange(getClosedAt(account), from, to)) cashTotal += Number(account.paid || account.total || 0);
+        });
+
+        const expenseLines = [];
+        let fixedTotal = 0;
+        const monthCursor = new Date(from.getFullYear(), from.getMonth(), 1);
+        const lastMonth = new Date(to.getFullYear(), to.getMonth(), 1);
+        while (monthCursor <= lastMonth) {
+          const month = monthIso(monthCursor);
+          fixedExpenses.forEach(expense => {
+            const amount = amountForMonth(expense, month);
+            if (!amount) return;
+            const monthEnd = new Date(monthCursor.getFullYear(), monthCursor.getMonth()+1, 0, 23,59,59,999);
+            const overlapStart = new Date(Math.max(from.getTime(), monthCursor.getTime()));
+            const overlapEnd = new Date(Math.min(to.getTime(), monthEnd.getTime()));
+            const daysInMonth = new Date(monthCursor.getFullYear(), monthCursor.getMonth()+1, 0).getDate();
+            const daysIncluded = Math.max(0, Math.floor((new Date(overlapEnd.getFullYear(),overlapEnd.getMonth(),overlapEnd.getDate()) - new Date(overlapStart.getFullYear(),overlapStart.getMonth(),overlapStart.getDate())) / 86400000) + 1);
+            const prorated = amount * daysIncluded / daysInMonth;
+            fixedTotal += prorated;
+            expenseLines.push({ date:month, name:expense.name, amount:prorated, fixed:true });
+          });
+          monthCursor.setMonth(monthCursor.getMonth()+1);
+        }
+        const filteredOtherExpenses = otherExpenses.filter(expense => inRange(`${expense.date}T12:00:00`, from, to));
+        const otherTotal = filteredOtherExpenses.reduce((sum, expense) => sum + Number(expense.amount), 0);
+        filteredOtherExpenses.forEach(expense => expenseLines.push({ date:expense.date, name:expense.name, amount:Number(expense.amount), id:expense.id }));
+        const expenseTotal = fixedTotal + otherTotal;
+        const net = salesTotal - productCostTotal - expenseTotal;
+
+        document.getElementById('salesTotal').textContent = money(salesTotal);
+        document.getElementById('cashTotal').textContent = money(cashTotal);
+        document.getElementById('receivableTotal').textContent = money(receivableTotal);
+        document.getElementById('productCostTotal').textContent = allCostsKnown ? money(productCostTotal) : `${money(productCostTotal)}*`;
+        document.getElementById('expenseTotal').textContent = money(expenseTotal);
+        document.getElementById('netTotal').textContent = allCostsKnown ? money(net) : 'Incompleta';
+        document.getElementById('productCostTotal').title = allCostsKnown ? 'Costo de producto disponible para todas las líneas.' : 'El total suma costos conocidos; falta registrar costos o recetas para algunas líneas.';
+        document.getElementById('netTotal').title = allCostsKnown ? 'Estimación con recetas y costos conocidos.' : 'No se calcula la ganancia hasta completar los costos de todas las ventas del periodo.';
+
+        const productBody = document.getElementById('productRows'); productBody.replaceChildren();
+        [...rowsByProduct.values()].sort((a,b) => a.name.localeCompare(b.name,'es')).forEach(record => {
+          const row = document.createElement('tr'); row.innerHTML = '<td class="fw-semibold"></td><td class="text-end"></td><td class="text-end"></td><td class="text-end"></td><td class="text-end fw-semibold"></td>';
+          row.cells[0].textContent = record.name; row.cells[1].textContent = record.quantity; row.cells[2].textContent = money(record.revenue);
+          row.cells[3].textContent = record.costKnown ? money(record.cost) : 'Pendiente';
+          row.cells[4].textContent = record.costKnown ? money(record.revenue-record.cost) : 'Pendiente';
+          productBody.append(row);
+        });
+        document.getElementById('emptyProducts').classList.toggle('d-none', rowsByProduct.size > 0);
+        const expenseBody = document.getElementById('expenseRows'); expenseBody.replaceChildren();
+        expenseLines.sort((a,b) => a.date.localeCompare(b.date)).forEach(expense => {
+          const row = document.createElement('tr'); row.innerHTML = '<td></td><td></td><td class="text-end fw-semibold"></td><td class="text-end"></td>';
+          row.cells[0].textContent = expense.fixed ? `${expense.date} · mes` : new Date(`${expense.date}T12:00:00`).toLocaleDateString('es-CO');
+          row.cells[1].textContent = expense.name; row.cells[2].textContent = money(expense.amount);
+          if (!expense.fixed) { const remove = document.createElement('button'); remove.className='btn btn-sm btn-outline-danger'; remove.textContent='Quitar'; remove.onclick=()=>{ otherExpenses=otherExpenses.filter(item=>String(item.id)!==String(expense.id)); localStorage.setItem(otherKey,JSON.stringify(otherExpenses)); render(); }; row.cells[3].append(remove); }
+          expenseBody.append(row);
+        });
+        document.getElementById('emptyExpenses').classList.toggle('d-none', expenseLines.some(item => !item.fixed));
+        const currentFixed = fixedExpenses[0];
+        document.getElementById('fixedExpenseName').value = currentFixed.name;
+        document.getElementById('fixedExpenseAmount').value = amountForMonth(currentFixed, monthIso(today));
+        document.getElementById('fixedExpensePeriod').textContent = `Valor aplicado desde ${currentFixed.history[currentFixed.history.length-1].effectiveMonth}.`;
+      }
+      document.getElementById('fixedExpenseForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const expense = fixedExpenses[0]; const name = document.getElementById('fixedExpenseName').value.trim(); const amount = Number(document.getElementById('fixedExpenseAmount').value);
+        if (!name || !Number.isFinite(amount) || amount < 0) { alert('Revisa el concepto y el valor mensual.'); return; }
+        expense.name = name;
+        const month = monthIso(today); const existing = expense.history.find(entry => entry.effectiveMonth === month);
+        if (existing) existing.amount = amount; else expense.history.push({ effectiveMonth:month, amount });
+        expense.history.sort((a,b)=>a.effectiveMonth.localeCompare(b.effectiveMonth));
+        localStorage.setItem(fixedKey,JSON.stringify(fixedExpenses)); render();
+      });
+      document.getElementById('otherExpenseForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const name = document.getElementById('otherExpenseName').value.trim(); const amount = Number(document.getElementById('otherExpenseAmount').value); const date = document.getElementById('otherExpenseDate').value;
+        if (!name || !Number.isFinite(amount) || amount <= 0 || !date) { alert('Completa el concepto, el valor y la fecha del gasto.'); return; }
+        otherExpenses.push({ id:Date.now()+Math.random(), name, amount, date }); localStorage.setItem(otherKey,JSON.stringify(otherExpenses)); event.target.reset(); document.getElementById('otherExpenseDate').value=localIso(today); render();
+      });
+      document.getElementById('applyDates').addEventListener('click', render);
+      render();
+      loadDatabaseData().then(render).catch(error => {
+        const status = document.getElementById('adminDataStatus');
+        status.textContent = `No se pudo actualizar desde MySQL: ${error.message}. Se conserva la información de este navegador.`;
+        status.className = 'small text-warning mb-3';
+      });
+    })();
+  </script>
+  <script>
+    document.getElementById('passwordForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const status = document.getElementById('passwordStatus');
+      const newAdmin = document.getElementById('newAdminPassword').value;
+      const confirmAdmin = document.getElementById('confirmAdminPassword').value;
+      const newBodega = document.getElementById('newBodegaPassword').value;
+      const confirmBodega = document.getElementById('confirmBodegaPassword').value;
+      if ((!newAdmin && !newBodega) || (newAdmin && newAdmin !== confirmAdmin) || (newBodega && newBodega !== confirmBodega)) {
+        status.textContent = 'Escribe al menos una nueva contraseña y confirma cada cambio.'; status.className = 'small mt-2 text-danger'; return;
+      }
+      try {
+        const response = await fetch('/api/acceso/cambiar', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
+          contrasenaActualAdmin:document.getElementById('currentAdminPassword').value,
+          nuevaAdmin:newAdmin, confirmarAdmin:confirmAdmin, nuevaBodega:newBodega, confirmarBodega:confirmBodega
+        }) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.message || 'No se pudieron guardar las contraseñas.');
+        status.textContent = result.message; status.className = 'small mt-2 text-success'; event.target.reset();
+      } catch (error) { status.textContent = error.message; status.className = 'small mt-2 text-danger'; }
+    });
+  </script>
+</body>
+</html>
