@@ -6,14 +6,7 @@ La rama `main` reúne las funciones del restaurante y la persistencia con MySQL.
 
 1. Inicia MySQL Server.
 2. En MySQL Workbench, abre y ejecuta `src/main/resources/db/mysql/schema.sql`.
-3. En IntelliJ, abre **Run → Edit Configurations… → Environment variables** y define:
-
-   - `DB_HOST` (por defecto `localhost`)
-   - `DB_PORT` (por defecto `3306`)
-   - `DB_NAME` (por defecto `sabor_urbano`)
-   - `DB_USERNAME` (por defecto `root`)
-   - `DB_PASSWORD` (la contraseña de tu MySQL)
-
+3. En IntelliJ, abre **Run → Edit Configurations…**, selecciona `RestauranteApp` y en **Environment variables** usa **Browse for .env files and scripts** para elegir el archivo `.env` de la raíz del proyecto. El `.env` local no se sube a Git.
 4. Ejecuta `RestauranteAppApplication`.
 
 El script crea solo la base y las tablas. No borra tablas existentes ni incluye los registros personales del volcado recibido. JPA puede actualizar las tablas con `ddl-auto=update`.
