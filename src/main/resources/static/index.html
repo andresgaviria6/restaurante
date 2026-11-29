@@ -4,32 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boceto | Sabor Urbano</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    :root { --ink:#18231f; --muted:#718078; --green:#176b4b; --lime:#d8f36a; --paper:#f5f7f3; }
-    body { background:var(--paper); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-    .navbar { background:#12251d; }
-    .brand-mark { width:34px;height:34px;border-radius:11px;background:var(--lime);color:#173b2c;display:grid;place-items:center;font-weight:900; }
-    .role-nav .nav-link { color:#c5d2cb; border-radius:10px; padding:.65rem 1rem; }
-    .role-nav .nav-link.active { color:#173b2c;background:var(--lime);font-weight:700; }
-    .eyebrow { color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase; }
-    .stat-card,.panel { border:1px solid #e4e9e2;border-radius:18px;background:white;box-shadow:0 8px 24px #14281d08; }
-    .stat-number { font-size:1.9rem;font-weight:800;letter-spacing:-.04em; }
-    .action-tile { border:1px solid #e4e9e2;border-radius:15px;background:#fff;padding:1rem;text-decoration:none;color:inherit;display:block;height:100%;transition:.15s; }
-    .action-tile:hover { border-color:#9bbbaa;transform:translateY(-2px); }
-    .tile-icon { width:40px;height:40px;border-radius:12px;background:#eaf4ee;display:grid;place-items:center;font-size:1.2rem;margin-bottom:.8rem; }
-    .badge-open { background:#fff2d9;color:#8a5a00; }
-    .table>:not(caption)>*>* { padding:.9rem .75rem; }
-    .role-note { background:#edf5ee;border-left:4px solid var(--green);border-radius:10px;padding:1rem; }
-    @media(max-width:575px){.stat-number{font-size:1.55rem}.role-nav{flex-wrap:nowrap;overflow:auto}.role-nav .nav-link{white-space:nowrap}}
-  </style>
 </head>
 <body>
   <nav class="navbar navbar-expand-lg navbar-dark py-3">
     <div class="container-xl">
       <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#inicio"><span class="brand-mark">S</span>Sabor Urbano</a>
-      <span class="text-white-50 small ms-auto me-3 d-none d-md-inline">Boceto de navegación</span>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Abrir navegación"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav role-nav ms-lg-auto gap-lg-2 mt-3 mt-lg-0">
           <li class="nav-item"><a class="nav-link active" href="#meseros">Meseros</a></li>
@@ -56,7 +35,7 @@
     <div class="row g-4">
       <section class="col-lg-8" id="meseros">
         <div class="panel p-3 p-lg-4">
-          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">Cuentas activas</h2><div class="small text-secondary">Filtra por estado o abre una cuenta para ver sus productos y pagos.</div></div><select class="form-select form-select-sm" id="statusFilter" aria-label="Filtrar cuentas por estado" style="max-width:220px"><option value="Todos">Todos los estados</option><option>Pendiente</option><option>En preparación</option><option>Listo</option><option>Entregado</option><option>Cancelado</option></select></div>
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">Cuentas activas</h2><div class="small text-secondary">Filtra por estado o abre una cuenta para ver sus productos y pagos.</div></div><select class="form-select form-select-sm" id="statusFilter" aria-label="Filtrar cuentas por estado"><option value="Todos">Todos los estados</option><option>Pendiente</option><option>En preparación</option><option>Listo</option><option>Entregado</option><option>Cancelado</option></select></div>
           <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr class="small text-secondary"><th>Cuenta</th><th>Cliente</th><th>Estado</th><th class="text-end">Saldo</th><th></th></tr></thead><tbody id="accountRows">
           </tbody></table></div>
         </div>
@@ -72,9 +51,8 @@
 
     <section class="mt-4" id="administracion"><div class="panel p-3 p-lg-4"><div class="eyebrow mb-2">Administración</div><h2 class="h5 fw-bold">Gestión del negocio</h2><p class="text-secondary">Revisa ventas, gastos y ganancias estimadas, además de administrar clientes.</p><a class="btn btn-success me-2 mb-2" href="/administracion.html">Abrir administración</a><a class="btn btn-outline-success mb-2" href="/clientes.html">Abrir clientes y cuentas pendientes</a></div></section>
     <section class="mt-3" id="bodega"><div class="panel p-3 p-lg-4"><div class="eyebrow mb-2">Bodega · ampliación del proyecto</div><h2 class="h5 fw-bold">Insumos y existencias</h2><p class="text-secondary">Registra compras y pérdidas de ingredientes.</p><a class="btn btn-outline-success" href="/bodega.html">Abrir bodega</a></div></section>
-    <p class="small text-secondary mt-4 mb-0">Las cuentas activas se consultan desde la base local.</p>
+    <p>Las cuentas activas se consultan desde MySQL.</p>
   </main>
-  <div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountModalTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5 fw-bold" id="accountModalTitle">Detalle de cuenta</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><div class="small text-secondary mb-3" id="accountMeta"></div><div id="accountDetailLines"></div><hr><div class="d-flex justify-content-between"><span>Total</span><strong id="detailTotal"></strong></div><div class="d-flex justify-content-between"><span>Pagado</span><span id="detailPaid"></span></div><div class="d-flex justify-content-between"><span>Saldo pendiente</span><strong id="detailBalance"></strong></div></div><div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button></div></div></div></div>
   <script>
     (() => {
       const endpoint = '/api/pedidos';
@@ -150,10 +128,9 @@
       };
       document.getElementById('statusFilter').addEventListener('change', renderAccounts);
       loadDatabaseAccounts().then(result => { accounts = result; renderAccounts(); }).catch(error => {
-        rows.innerHTML = `<tr><td colspan="5" class="text-center text-danger py-4">No se pudieron cargar las cuentas desde la base local: ${error.message}</td></tr>`;
+        rows.innerHTML = `<tr><td colspan="5">No se pudieron cargar las cuentas desde MySQL: ${error.message}</td></tr>`;
       });
     })();
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -3,54 +3,51 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nueva cuenta | Sabor Urbano</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    :root{--ink:#18231f;--muted:#718078;--green:#176b4b;--lime:#d8f36a;--paper:#f5f7f3}
-    body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-    .navbar{background:#12251d}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#173b2c;display:grid;place-items:center;font-weight:900}
-    .eyebrow{color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-    .panel{border:1px solid #e4e9e2;border-radius:18px;background:#fff;box-shadow:0 8px 24px #14281d08}
-    .category-nav{display:flex;gap:.5rem;overflow:auto;padding-bottom:.3rem}.category-nav .btn{white-space:nowrap;border-radius:999px}
-    .product-card{border:1px solid #e4e9e2;border-radius:15px;background:white;height:100%;transition:.15s}.product-card:hover{border-color:#9bbbaa;transform:translateY(-2px)}
-    .cart-line{border-bottom:1px solid #edf0ec;padding:1rem 0}.cart-line:last-child{border:0}
-    .total-box{background:#f0f6ef;border-radius:14px}.btn-lime{background:var(--lime);border-color:var(--lime);color:#173b2c;font-weight:700}.paid-line{opacity:.62;background:#f7f8f6;border-radius:10px;padding:.75rem!important}.paid-line .paid-name{text-decoration:line-through}.paid-label{font-size:.72rem;color:#176b4b;font-weight:700}
-    @media(min-width:992px){.cart-sticky{position:sticky;top:1rem}}
-  </style>
 </head>
 <body>
-  <nav class="navbar navbar-dark py-3"><div class="container-xl">
-    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/"><span class="brand-mark">S</span>Sabor Urbano</a>
-    <a class="btn btn-sm btn-outline-light" href="/">← Volver al panel</a>
-  </div></nav>
-  <main class="container-xl py-4 py-lg-5">
-    <div class="d-flex justify-content-between align-items-end mb-4"><div><div class="eyebrow mb-2">Meseros · Cuenta</div><h1 class="h2 fw-bold mb-1" id="pageTitle">Armar pedido</h1><p class="text-secondary mb-0">Selecciona dónde va la cuenta y agrega productos.</p></div><span class="badge text-bg-light border rounded-pill px-3 py-2" id="draftBadge">Nueva cuenta</span></div>
-    <div class="row g-4">
-      <section class="col-lg-8">
-        <div class="panel p-3 p-lg-4 mb-4">
-          <h2 class="h5 fw-bold mb-3">1. ¿Para quién y dónde?</h2>
-          <div class="row g-3">
-            <div class="col-md-6"><label class="form-label fw-semibold" for="customerType">Tipo de cliente</label><select class="form-select mb-2" id="customerType"><option value="occasion">Ocasional</option><option value="registered">Registrado</option></select><label class="form-label fw-semibold" for="cliente">Nombre para esta cuenta <span class="text-danger">*</span></label><input class="form-control" id="cliente" placeholder="Escribe el nombre (puede repetirse)" required><select class="form-select d-none mt-2" id="registeredClient"><option value="">Selecciona un cliente registrado</option></select><div class="form-text">Las cuentas ocasionales siempre quedan separadas, aunque tengan el mismo nombre que un cliente registrado.</div></div>
-            <div class="col-md-4"><label class="form-label fw-semibold" for="atencion">Tipo de atención</label><select class="form-select" id="atencion"><option>Elegir…</option><option>Mesa 1</option><option>Mesa 2</option><option>Mesa 3</option><option>Mostrador</option><option>Domicilio</option></select></div>
-            <div class="col-md-4"><label class="form-label fw-semibold" for="orderStatus">Estado del pedido</label><select class="form-select" id="orderStatus"><option>Pendiente</option><option>En preparación</option><option>Listo</option><option>Entregado</option><option>Cancelado</option></select></div>
-          </div>
-        </div>
-        <div class="panel p-3 p-lg-4">
-          <div class="d-flex justify-content-between align-items-start gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">2. Agrega productos</h2><p class="small text-secondary mb-0">Pulsa una tarjeta para agregar una unidad.</p></div></div>
-          <div class="category-nav mb-4"><a class="btn btn-success" href="#productos-fritos">Fritos</a><a class="btn btn-outline-secondary" href="#productos-comidas-rapidas">Comidas rápidas</a><a class="btn btn-outline-secondary" href="#productos-fuertes">Fuertes</a><a class="btn btn-outline-secondary" href="#productos-bebidas">Bebidas</a></div>
-          <div id="catalogStatus" class="small text-secondary mb-3" role="status">Cargando productos…</div>
-<div id="productCatalog"></div>
-        </div>
-      </section>
-      <aside class="col-lg-4"><div class="panel p-3 p-lg-4 cart-sticky">
-        <div class="d-flex justify-content-between align-items-center mb-2"><h2 class="h5 fw-bold mb-0">Pedido actual</h2><span class="badge rounded-pill text-bg-light" id="itemCount">0 unidades</span></div><div class="small text-secondary mb-3" id="accountPreview">Cuenta nueva</div>
-        <div id="cartLines"><div class="text-secondary small py-4 text-center">Aún no has agregado productos.</div></div>
-        <div class="total-box p-3 mt-3"><div class="d-flex justify-content-between small text-secondary"><span>Total</span><span class="fw-bold fs-5 text-dark" id="totalAmount">$0</span></div><div class="d-flex justify-content-between small text-secondary mt-2"><span>Saldo pendiente</span><span id="balanceAmount">$0</span></div></div>
-        <button class="btn btn-success btn-lg w-100 mt-3" id="saveAccount">Guardar cuenta abierta</button><button class="btn btn-outline-success w-100 mt-2" id="payNow">Pagar ahora</button><button class="btn btn-outline-danger w-100 mt-2" id="closeUnpaid">Cerrar sin pagar</button><button class="btn btn-outline-secondary w-100 mt-2" id="cancelDraft">Cancelar borrador</button>
-        <div class="small text-secondary mt-3">Las cuentas, productos y pagos se guardan en la base local.</div>
-      </div></aside>
-    </div>
+  <header>
+    <a href="/">Sabor Urbano</a>
+    <a href="/">Volver al panel</a>
+  </header>
+  <main>
+    <h1 id="pageTitle">Armar pedido</h1>
+    <p id="draftBadge">Nueva cuenta</p>
+    <section>
+      <h2>Cliente y atención</h2>
+      <p><label for="cliente">Cliente o nombre para esta cuenta *</label><br><input id="cliente" placeholder="Busca un cliente o escribe un nombre" required></p>
+      <p><label for="atencion">Tipo de atención</label><br><input id="atencion" placeholder="Mesa, mostrador o domicilio" required></p>
+      <p><label for="orderStatus">Estado del pedido</label><br><select id="orderStatus"><option>Pendiente</option><option>En preparación</option><option>Listo</option><option>Entregado</option><option>Cancelado</option></select></p>
+    </section>
+    <section>
+      <h2>Productos</h2>
+      <p>Abre una categoría y pulsa un producto para agregarlo.</p>
+      <p id="catalogStatus" role="status">Cargando productos…</p>
+      <div id="productCatalog"></div>
+    </section>
+    <aside>
+      <h2>Pedido actual</h2>
+      <p id="accountPreview">Cuenta nueva</p>
+      <p id="itemCount">0 unidades</p>
+      <div id="cartLines">Aún no has agregado productos.</div>
+      <p>Total: <strong id="totalAmount">$0</strong></p>
+      <p>Saldo pendiente: <strong id="balanceAmount">$0</strong></p>
+      <button type="button" id="payNow">Pagar ahora</button>
+    </aside>
   </main>
-  <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5 fw-bold" id="paymentTitle">Registrar pago</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><div class="d-flex justify-content-between align-items-center mb-2"><p class="small text-secondary mb-0">Selecciona los productos y cantidades que se van a pagar.</p><button class="btn btn-sm btn-outline-success" id="selectAllPayment">Seleccionar todo</button></div><div id="paymentItems"></div><div class="d-flex justify-content-between fw-bold border-top pt-3 mt-3"><span>Total seleccionado</span><span id="selectedPaymentTotal">$0</span></div><div class="form-label fw-semibold mt-3">Forma de pago</div><div class="d-flex gap-4"><div class="form-check"><input class="form-check-input" type="radio" name="paymentMethod" id="cashMethod" value="Efectivo" checked><label class="form-check-label" for="cashMethod">Efectivo</label></div><div class="form-check"><input class="form-check-input" type="radio" name="paymentMethod" id="transferMethod" value="Transferencia"><label class="form-check-label" for="transferMethod">Transferencia</label></div></div></div><div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-success" id="confirmPayment">Confirmar pago seleccionado</button></div></div></div></div>
+  <dialog id="paymentModal" aria-labelledby="paymentTitle">
+    <h2 id="paymentTitle">Registrar pago</h2>
+    <p>Selecciona los productos y cantidades que se van a pagar.</p>
+    <button type="button" id="selectAllPayment">Seleccionar todo</button>
+    <div id="paymentItems"></div>
+    <p>Total seleccionado: <strong id="selectedPaymentTotal">$0</strong></p>
+    <fieldset>
+      <legend>Forma de pago</legend>
+      <label><input type="radio" name="paymentMethod" id="cashMethod" value="Efectivo" checked> Efectivo</label>
+      <label><input type="radio" name="paymentMethod" id="transferMethod" value="Transferencia"> Transferencia</label>
+    </fieldset>
+    <button type="button" id="cancelPayment">Cancelar</button>
+    <button type="button" id="confirmPayment">Confirmar pago</button>
+  </dialog>
   <script src="/catalogo.js"></script>
   <script>
     (() => {
@@ -65,30 +62,13 @@
       const movementsKey = 'saborUrbanoMovimientos';
       const recipesKey = 'saborUrbanoRecetas';
       let savedClients = JSON.parse(localStorage.getItem('saborUrbanoClientes') || '[]');
-      const customerType = document.getElementById('customerType');
-      const registeredClientSelect = document.getElementById('registeredClient');
-      function showCustomerOptions() {
-        registeredClientSelect.replaceChildren(new Option('Selecciona un cliente registrado', ''));
-        [...savedClients].sort((a, b) => a.name.localeCompare(b.name, 'es')).forEach(client => registeredClientSelect.add(new Option(`${client.name} · ${client.identification}`, String(client.id))));
-      }
       const clientLoadPromise = fetch('/api/clientes', { cache: 'no-store' }).then(async response => {
         if (!response.ok) throw new Error('No se pudieron consultar los clientes registrados.');
         const clients = await response.json();
         savedClients = clients.map(client => ({ id: client.codigo, identification: client.identificacion, name: client.nombre,
           phone: client.telefono, email: client.correo, address: client.direccion || '', preferences: client.preferenciasComida || '' }));
         localStorage.setItem('saborUrbanoClientes', JSON.stringify(savedClients));
-      }).catch(error => console.warn(error.message)).finally(showCustomerOptions);
-      function updateCustomerType() {
-        const isRegistered = customerType.value === 'registered';
-        registeredClientSelect.classList.toggle('d-none', !isRegistered);
-        document.getElementById('cliente').readOnly = isRegistered || Boolean(existingAccount);
-        if (!isRegistered && !existingAccount) registeredClientSelect.value = '';
-      }
-      customerType.addEventListener('change', updateCustomerType);
-      registeredClientSelect.addEventListener('change', () => {
-        const client = savedClients.find(value => String(value.id) === registeredClientSelect.value);
-        if (client) document.getElementById('cliente').value = client.name;
-      });
+      }).catch(error => console.warn(error.message));
       let menuProducts = RestauranteCatalogo.getProducts();
       let menuCategories = RestauranteCatalogo.categories;
       const total = () => items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -105,30 +85,21 @@
           const addRow = (quantity, paid = false) => {
             const row = document.createElement('div');
             row.className = `cart-line ${paid ? 'paid-line' : ''}`;
-            row.innerHTML = `<div class="d-flex justify-content-between gap-2"><div><div class="fw-semibold paid-name"></div><div class="small text-secondary"></div><div class="small text-muted line-note"></div>${paid ? '<div class="paid-label">PAGADO · BLOQUEADO</div>' : paymentOnly ? '<div class="small text-warning-emphasis mt-2">Pendiente de pago</div>' : '<div class="d-flex align-items-center gap-2 mt-2"><button class="btn btn-sm btn-outline-secondary qty-minus" aria-label="Quitar una unidad">−</button><span class="small qty-value"></span><button class="btn btn-sm btn-outline-secondary qty-plus" aria-label="Agregar una unidad">+</button><button class="btn btn-link btn-sm p-0 text-success edit-line">Editar</button><button class="btn btn-link btn-sm p-0 text-danger remove-line">Quitar</button></div>'}</div><div class="fw-semibold text-nowrap"></div></div>`;
+            row.innerHTML = `<span class="paid-name"></span> <span class="line-info"></span> <span class="line-note"></span> ${paid ? '<span class="paid-label">PAGADO</span>' : paymentOnly ? '<span>Pendiente de pago</span>' : '<input class="quantity-input" type="number" min="1" step="1"><button type="button" class="remove-line">Quitar</button>'} <strong class="line-total"></strong>`;
             row.querySelector('.paid-name').textContent = item.name;
-            row.querySelector('.small.text-secondary').textContent = `${quantity} × ${money(item.price)}`;
+            row.querySelector('.line-info').textContent = `${quantity} × ${money(item.price)}`;
             row.querySelector('.line-note').textContent = item.note ? `Nota: ${item.note}` : '';
-            row.querySelector('.text-nowrap').textContent = money(item.price * quantity);
+            row.querySelector('.line-total').textContent = money(item.price * quantity);
             if (!paid && !paymentOnly) {
-              row.querySelector('.qty-value').textContent = quantity;
-              row.querySelector('.qty-minus').onclick = () => { item.quantity--; if (!item.quantity) items.splice(index, 1); render(); };
-              row.querySelector('.qty-plus').onclick = () => { item.quantity++; lastProductAddedAt = new Date().toISOString(); render(); };
-              row.querySelector('.remove-line').onclick = () => { item.quantity = paidQty; if (!item.quantity) items.splice(index, 1); render(); };
-              row.querySelector('.edit-line').onclick = () => {
-            const note = prompt('Detalle o modificación del producto:', item.note);
-            if (note === null) return;
-            const entered = prompt('Precio unitario aplicado:', item.price);
-            if (entered === null) return;
-            const price = Number(entered);
-            if (!Number.isFinite(price) || price <= 0) { alert('El precio debe ser mayor que cero.'); return; }
-                if (paidQty) {
-                  const pendingItem = { name: item.name, quantity: pendingQty, price, note: note.trim(), paidQty: 0 };
-                  item.quantity = paidQty;
-                  items.splice(index + 1, 0, pendingItem);
-                } else { item.note = note.trim(); item.price = price; }
+              const quantityInput = row.querySelector('.quantity-input');
+              quantityInput.value = quantity;
+              quantityInput.addEventListener('change', () => {
+                const nextQuantity = Math.max(paidQty + 1, Math.floor(Number(quantityInput.value) || paidQty + 1));
+                item.quantity = nextQuantity;
+                lastProductAddedAt = new Date().toISOString();
                 render();
-              };
+              });
+              row.querySelector('.remove-line').onclick = () => { item.quantity = paidQty; if (!item.quantity) items.splice(index, 1); render(); };
             }
             cart.append(row);
           };
@@ -210,7 +181,7 @@
       const accountId = new URLSearchParams(location.search).get('cuenta');
       let accountLoadPromise = Promise.resolve();
       if (accountId) {
-        ['saveAccount', 'payNow', 'closeUnpaid'].forEach(id => { document.getElementById(id).disabled = true; });
+        document.getElementById('payNow').disabled = true;
         accountLoadPromise = (async () => {
           const response = await fetch(`${accountEndpoint}/${encodeURIComponent(accountId)}`);
           if (!response.ok) throw new Error(await responseError(response));
@@ -219,31 +190,21 @@
         document.getElementById('pageTitle').textContent = `Cuenta #${String(existingAccount.number).padStart(4, '0')}`;
         document.getElementById('draftBadge').textContent = existingAccount.status;
         document.getElementById('cliente').value = existingAccount.customer;
-        customerType.value = existingAccount.registeredCustomer ? 'registered' : 'occasion';
-        showCustomerOptions();
-        registeredClientSelect.value = existingAccount.registeredCustomer ? String(existingAccount.customerId || '') : '';
-        updateCustomerType();
-        customerType.disabled = true;
-        registeredClientSelect.disabled = true;
         document.getElementById('cliente').readOnly = true;
-        document.getElementById('cliente').classList.add('bg-light');
         document.getElementById('accountPreview').textContent = `${existingAccount.service} · Cliente bloqueado`;
         document.getElementById('atencion').value = existingAccount.service;
         document.getElementById('orderStatus').value = existingAccount.orderStatus || 'Pendiente';
         items.push(...existingAccount.lines.map(line => ({ ...line })));
         lastProductAddedAt = existingAccount.lastProductAt || existingAccount.createdAt || null;
-        document.getElementById('saveAccount').textContent = 'Guardar cambios';
         document.getElementById('payNow').textContent = 'Registrar pago';
         if (existingAccount.accountState === 'Cerrada sin pagar') {
           document.getElementById('pageTitle').textContent = `Pagar deuda · Cuenta #${String(existingAccount.number).padStart(4, '0')}`;
-          document.getElementById('productCatalog').classList.add('d-none');
-          document.getElementById('saveAccount').classList.add('d-none');
-          document.getElementById('closeUnpaid').classList.add('d-none');
+          document.getElementById('productCatalog').hidden = true;
         }
-          ['saveAccount', 'payNow', 'closeUnpaid'].forEach(id => { document.getElementById(id).disabled = false; });
+          document.getElementById('payNow').disabled = false;
           render();
         })().catch(error => {
-          alert(`No se pudo abrir la cuenta desde la base local: ${error.message}`);
+          alert(`No se pudo abrir la cuenta desde MySQL: ${error.message}`);
           location.href = '/';
         });
       }
@@ -253,22 +214,18 @@
         menuCategories.forEach(category => {
           const availableProducts = menuProducts.filter(product => product.active !== false && product.available !== false && product.category === category);
           if (!availableProducts.length) return;
-          const section = document.createElement('section'); section.className = 'mb-4'; section.id = `productos-${category.toLocaleLowerCase().replaceAll(' ', '-')}`;
-          section.innerHTML = `<h2 class="h4 fw-bold mb-3">${category}</h2><div class="row g-3"></div>`;
-          const grid = section.querySelector('.row');
+          const section = document.createElement('details'); section.id = `productos-${category.toLocaleLowerCase().replaceAll(' ', '-')}`;
+          const summary = document.createElement('summary'); summary.textContent = category; section.append(summary);
           availableProducts.forEach(product => {
-            const col = document.createElement('div'); col.className = 'col-6 col-md-4';
-            col.innerHTML = '<button class="product-card p-3 text-start w-100" type="button"><div class="fw-bold product-name"></div><div class="small text-secondary product-description"></div><div class="text-success fw-semibold mt-2 product-price"></div></button>';
-            col.querySelector('.product-name').textContent = product.name;
-            col.querySelector('.product-description').textContent = product.description || '';
-            col.querySelector('.product-price').textContent = money(product.price);
-            col.querySelector('button').onclick = () => {
+            const button = document.createElement('button'); button.type = 'button';
+            button.textContent = `${product.name}${product.description ? ` — ${product.description}` : ''} — ${money(product.price)}`;
+            button.onclick = () => {
               const existing = items.find(item => String(item.productId) === String(product.id) && !item.note && item.quantity > (item.paidQty || 0));
               if (existing) existing.quantity++;
               else items.push({ productId: product.id, name: product.name, category: product.category, price: Number(product.price), quantity: 1, note: '' });
               lastProductAddedAt = new Date().toISOString(); render();
             };
-            grid.append(col);
+            section.append(button);
           });
           catalog.append(section);
         });
@@ -292,11 +249,11 @@
             available: product.disponible
           }));
           menuCategories = RestauranteCatalogo.categories.filter(category => menuProducts.some(product => product.category === category));
-          status.textContent = `Catálogo cargado desde la base local · ${menuProducts.length} productos`;
+          status.textContent = `Catálogo cargado desde MySQL · ${menuProducts.length} productos`;
           status.className = 'small text-success mb-3';
           renderProductCatalog();
         } catch (error) {
-          status.textContent = `No se pudo cargar el catálogo de la base local (${error.message}). Se muestran los productos guardados en este navegador.`;
+          status.textContent = `No se pudo cargar el catálogo de MySQL (${error.message}). Se muestran los productos guardados en este navegador.`;
           status.className = 'small text-warning mb-3';
           menuProducts = RestauranteCatalogo.getProducts();
           renderProductCatalog();
@@ -306,17 +263,15 @@
       document.getElementById('cliente').addEventListener('input', event => {
         document.getElementById('accountPreview').textContent = `Cuenta nueva · ${event.target.value || 'sin nombre'}`;
       });
-      async function saveAccount(paid = 0, method = '', allocations = [], closeUnpaid = false) {
+      async function saveAccount(paid = 0, method = '', allocations = []) {
         await accountLoadPromise;
         await clientLoadPromise;
         const customer = document.getElementById('cliente').value.trim();
         const service = document.getElementById('atencion').value;
-        const selectedRegisteredCustomer = customerType.value === 'registered'
-          ? savedClients.find(client => String(client.id) === registeredClientSelect.value) : null;
-        if (!customer) { alert('Escribe o selecciona un cliente para esta cuenta.'); document.getElementById('cliente').focus(); return false; }
-        if (customerType.value === 'registered' && !selectedRegisteredCustomer) { alert('Selecciona un cliente registrado de la lista.'); registeredClientSelect.focus(); return false; }
+        const selectedRegisteredCustomer = savedClients.find(client => client.name.toLocaleLowerCase() === customer.toLocaleLowerCase());
+        if (!customer) { alert('Escribe un nombre para esta cuenta.'); document.getElementById('cliente').focus(); return false; }
         if (!items.length) { alert('Agrega al menos un producto.'); return; }
-        if (!service || service === 'Elegir…') { alert('Selecciona el tipo de atención o la mesa.'); return; }
+        if (!service.trim()) { alert('Escribe el tipo de atención o la mesa.'); document.getElementById('atencion').focus(); return; }
         if (paid < 0 || paid > total()) { alert('El pago debe estar entre cero y el total de la cuenta.'); return; }
         if (existingAccount) {
           existingAccount.lines = items.map(item => ({ ...item }));
@@ -325,8 +280,8 @@
           existingAccount.service = service;
           existingAccount.customerId = existingAccount.registeredCustomer ? existingAccount.customerId : null;
           existingAccount.status = existingAccount.balance === 0 ? 'Pagada' : existingAccount.paid ? 'Pago parcial' : 'Pendiente';
-          const closesAccount = closeUnpaid || existingAccount.balance === 0;
-          existingAccount.accountState = closeUnpaid ? 'Cerrada sin pagar' : closesAccount ? 'Cerrada pagada' : 'Activa';
+          const closesAccount = existingAccount.balance === 0;
+          existingAccount.accountState = closesAccount ? 'Cerrada pagada' : 'Activa';
           existingAccount.orderStatus = document.getElementById('orderStatus').value;
           existingAccount.lastProductAt = lastProductAddedAt || existingAccount.lastProductAt || existingAccount.createdAt;
           existingAccount.closedAt = closesAccount ? new Date().toISOString() : null;
@@ -335,11 +290,11 @@
             existingAccount = await persistAccount(existingAccount);
             if (existingAccount.stockConsumed) await refreshBodegaCache();
             mirrorAccount(existingAccount);
-            alert('Cambios guardados en la base local.');
+            alert('Cambios guardados en MySQL.');
             window.location.href = '/';
             return true;
           } catch (error) {
-            alert(`No se pudo guardar la cuenta en la base local: ${error.message}`);
+            alert(`No se pudo guardar la cuenta en MySQL: ${error.message}`);
             return false;
           }
         }
@@ -349,10 +304,10 @@
           customerId: selectedRegisteredCustomer?.id ?? null,
           lines: items.map((item, index) => ({ ...item, paidQty: allocations.find(entry => entry.index === index)?.quantity || 0 })), total: total(), paid,
           balance: total() - paid,
-          accountState: closeUnpaid ? 'Cerrada sin pagar' : paid === total() ? 'Cerrada pagada' : 'Activa',
+          accountState: paid === total() ? 'Cerrada pagada' : 'Activa',
           orderStatus: document.getElementById('orderStatus').value,
           lastProductAt: lastProductAddedAt || new Date().toISOString(),
-          closedAt: closeUnpaid || paid === total() ? new Date().toISOString() : null,
+          closedAt: paid === total() ? new Date().toISOString() : null,
           payments: paid ? [{ amount: paid, method, date: new Date().toISOString() }] : [],
           status: paid === total() ? 'Pagada' : paid ? 'Pago parcial' : 'Pendiente',
           createdAt: new Date().toISOString()
@@ -361,24 +316,20 @@
           const saved = await persistAccount(account);
           if (saved.stockConsumed) await refreshBodegaCache();
           mirrorAccount(saved);
-          alert(closeUnpaid ? `Cuenta #${String(saved.number).padStart(4, '0')} cerrada sin pagar. La deuda quedó guardada en la base local.` : `Cuenta #${String(saved.number).padStart(4, '0')} guardada en la base local. Saldo pendiente: ${money(saved.balance)}.`);
+          alert(`Cuenta #${String(saved.number).padStart(4, '0')} guardada en MySQL. Saldo pendiente: ${money(saved.balance)}.`);
           window.location.href = '/';
           return true;
         } catch (error) {
-          alert(`No se pudo guardar la cuenta en la base local: ${error.message}`);
+          alert(`No se pudo guardar la cuenta en MySQL: ${error.message}`);
           return false;
         }
       }
-      document.getElementById('saveAccount').addEventListener('click', () => saveAccount());
-      document.getElementById('closeUnpaid').addEventListener('click', () => {
-        if (confirm('¿Cerrar esta cuenta sin registrar pago? La deuda quedará guardada y saldrá de las cuentas activas.')) saveAccount(existingAccount?.paid || 0, '', [], true);
-      });
       document.getElementById('payNow').addEventListener('click', () => {
-        if (!document.getElementById('cliente').value.trim()) { alert('Escribe o selecciona un cliente para esta cuenta.'); document.getElementById('cliente').focus(); return; }
+        if (!document.getElementById('cliente').value.trim()) { alert('Escribe un nombre para esta cuenta.'); document.getElementById('cliente').focus(); return; }
         if (!items.length) { alert('Agrega al menos un producto antes de pagar.'); return; }
-        if (document.getElementById('atencion').value === 'Elegir…') { alert('Selecciona el tipo de atención o la mesa.'); return; }
+        if (!document.getElementById('atencion').value.trim()) { alert('Escribe el tipo de atención o la mesa.'); document.getElementById('atencion').focus(); return; }
         renderPaymentChoices();
-        window.bootstrap.Modal.getOrCreateInstance(document.getElementById('paymentModal')).show();
+        document.getElementById('paymentModal').showModal();
       });
       function renderPaymentChoices() {
         const container = document.getElementById('paymentItems');
@@ -389,7 +340,7 @@
           if (!available) return;
           const row = document.createElement('div');
           row.className = 'd-flex align-items-center justify-content-between gap-3 py-2 border-bottom';
-          row.innerHTML = '<div class="min-w-0"><div class="fw-semibold product-name"></div><div class="small text-secondary price-info"></div></div><input class="form-control payment-quantity" type="number" min="0" value="0" style="width:86px">';
+          row.innerHTML = '<div class="min-w-0"><div class="fw-semibold product-name"></div><div class="small text-secondary price-info"></div></div><input class="form-control payment-quantity" type="number" min="0" value="0">';
           row.querySelector('.product-name').textContent = item.name;
           row.querySelector('.price-info').textContent = `${money(item.price)} c/u · ${available} disponible(s)`;
           const input = row.querySelector('.payment-quantity');
@@ -436,22 +387,19 @@
             existingAccount = await persistAccount(existingAccount);
             if (existingAccount.stockConsumed) await refreshBodegaCache();
             mirrorAccount(existingAccount);
-            alert(`Pago guardado en la base local. Saldo pendiente: ${money(existingAccount.balance)}.`);
+            alert(`Pago guardado en MySQL. Saldo pendiente: ${money(existingAccount.balance)}.`);
             window.location.href = '/';
             return;
           } catch (error) {
             Object.assign(existingAccount, previousAccount);
-            alert(`No se pudo guardar el pago en la base local: ${error.message}`);
+            alert(`No se pudo guardar el pago en MySQL: ${error.message}`);
             return;
           }
         }
-        if (await saveAccount(amount, method, allocations)) window.bootstrap.Modal.getOrCreateInstance(document.getElementById('paymentModal')).hide();
+        if (await saveAccount(amount, method, allocations)) document.getElementById('paymentModal').close();
       });
-      document.getElementById('cancelDraft').addEventListener('click', () => {
-        if (confirm('¿Descartar el pedido actual?')) window.location.reload();
-      });
+      document.getElementById('cancelPayment').addEventListener('click', () => document.getElementById('paymentModal').close());
       render();
     })();
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body></html>

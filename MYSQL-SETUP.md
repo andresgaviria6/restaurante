@@ -1,6 +1,6 @@
-# Rama `feature/integracion-mysql`
+# Versión integrada con MySQL
 
-Esta rama conserva las funciones de `feature/funciones-locales` y conecta la persistencia con MySQL.
+La rama `main` reúne las funciones del restaurante y la persistencia con MySQL. `feature/funciones-locales` conserva la variante que funciona sin MySQL.
 
 ## Preparar la base
 
@@ -18,4 +18,4 @@ Esta rama conserva las funciones de `feature/funciones-locales` y conecta la per
 
 El script crea solo la base y las tablas. No borra tablas existentes ni incluye los registros personales del volcado recibido. JPA puede actualizar las tablas con `ddl-auto=update`.
 
-Para volver a trabajar sin MySQL, cambia a `feature/funciones-locales`; esa rama usa H2 y guarda los datos en `data/restauranteapp_local`.
+Para trabajar sin MySQL, cambia a `feature/funciones-locales`; esa rama usa H2 y guarda los datos en `data/restauranteapp_local`.
