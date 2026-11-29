@@ -1,0 +1,106 @@
+producto,insumo,cantidad
+Arepa de queso,Masa para arepa,0.1000
+Arepa de queso,Queso,0.1000
+Aromática,Cubitos para aromática,1.0000
+Butifarra,Butifarra,1.0000
+Café,Café,0.0010
+Café,Leche en polvo,0.0010
+Carne asada de cerdo,Papa francesa,0.0200
+Carne asada de cerdo,Arepa,1.0000
+Carne asada de cerdo,Queso,0.0200
+Carne asada de cerdo,Lechuga,0.0100
+Carne asada de cerdo,Piña calada,0.0050
+Carne asada de cerdo,Mango,0.0050
+Carne asada de cerdo,Carne de cerdo,0.2000
+Carne asada de pollo,Papa francesa,0.0200
+Carne asada de pollo,Arepa,1.0000
+Carne asada de pollo,Queso,0.0200
+Carne asada de pollo,Lechuga,0.0100
+Carne asada de pollo,Piña calada,0.0050
+Carne asada de pollo,Mango,0.0050
+Carne asada de pollo,Carne de pollo,0.2000
+Carne asada de res,Papa francesa,0.0200
+Carne asada de res,Arepa,1.0000
+Carne asada de res,Queso,0.0200
+Carne asada de res,Lechuga,0.0100
+Carne asada de res,Piña calada,0.0050
+Carne asada de res,Mango,0.0050
+Carne asada de res,Carne de res,0.2000
+Chorizo con arepa y papa,Chorizo,1.0000
+Chorizo con arepa y papa,Arepa,1.0000
+Chorizo con arepa y papa,Papa,0.2000
+Chuzo de cerdo,Papa francesa,0.0200
+Chuzo de cerdo,Arepa,1.0000
+Chuzo de cerdo,Queso,0.0200
+Chuzo de cerdo,Lechuga,0.0100
+Chuzo de cerdo,Piña calada,0.0050
+Chuzo de cerdo,Mango,0.0050
+Chuzo de cerdo,Chuzo de cerdo,1.0000
+Chuzo de pollo,Papa francesa,0.0200
+Chuzo de pollo,Arepa,1.0000
+Chuzo de pollo,Queso,0.0200
+Chuzo de pollo,Lechuga,0.0100
+Chuzo de pollo,Piña calada,0.0050
+Chuzo de pollo,Mango,0.0050
+Chuzo de pollo,Chuzo de pollo,1.0000
+Empanada de arroz y carne,Masa para empanada,0.0500
+Empanada de arroz y carne,Carne para relleno de empanada,0.0500
+Empanada de arroz y carne,Papa,0.0500
+Empanada de arroz y carne,Guiso,0.0200
+Hamburguesa,Carne para hamburguesa,0.2000
+Hamburguesa,Pan para hamburguesa,1.0000
+Hamburguesa,Pepino caramelizado,0.0020
+Hamburguesa,Cebolla caramelizada,0.0020
+Hamburguesa,Tomate,0.0020
+Hamburguesa,Lechuga,0.0020
+Hamburguesa,Salsas,20.0000
+Hamburguesa,Ripio de papa,0.0200
+Hamburguesa,Caja para hamburguesa,1.0000
+Hamburguesa,Queso,0.0500
+Milo,Milo,0.0020
+Palito de queso,Palito de queso,1.0000
+Pastel de pollo,Pechuga,0.0500
+Pastel de pollo,Papa,0.0500
+Pastel de pollo,Masa para empanada,0.1000
+Perico,Café,0.0005
+Perico,Leche en polvo,0.0005
+Perro,Salchicha,1.0000
+Perro,Pan para perro,1.0000
+Perro,Ripio de papa,0.0200
+Perro,Ensalada de repollo,0.0500
+Perro,Salsas,20.0000
+Perro,Caja para perro,1.0000
+Perro,Queso,0.0500
+Picada grande,Papa francesa,0.0200
+Picada grande,Arepa,1.0000
+Picada grande,Queso,0.0200
+Picada grande,Lechuga,0.0100
+Picada grande,Piña calada,0.0050
+Picada grande,Mango,0.0050
+Picada grande,Chorizo,1.0000
+Picada grande,Chuzo de pollo,1.0000
+Picada grande,Chicharrón,0.2000
+Picada pequeña,Papa francesa,0.0200
+Picada pequeña,Arepa,1.0000
+Picada pequeña,Queso,0.0200
+Picada pequeña,Lechuga,0.0100
+Picada pequeña,Piña calada,0.0050
+Picada pequeña,Mango,0.0050
+Picada pequeña,Chorizo,1.0000
+Picada pequeña,Chuzo de pollo,1.0000
+Salchipapa clásica,Salchicha Manguera,1.0000
+Salchipapa clásica,Papa,0.5000
+Salchipapa clásica,Salsas,40.0000
+Salchipapa especial,Papa,0.5000
+Salchipapa especial,Salchicha Manguera,1.0000
+Salchipapa especial,Salsas,40.0000
+Salchipapa especial,Tocineta,0.2000
+Salchipapa especial,Huevo de codorniz,2.0000
+Salchipapa especial,Queso,0.0500
+Tinto,Café,0.0010
+Torta de carne,Torta de carne,1.0000
+Torta de carne,Arepa,1.0000
+Empanada de papa y carne,Masa para empanada,0.0500
+Empanada de papa y carne,Carne para relleno de empanada,0.0500
+Empanada de papa y carne,Papa,0.0500
+Empanada de papa y carne,Guiso,0.0200
