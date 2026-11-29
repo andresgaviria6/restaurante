@@ -24,7 +24,7 @@
       <div id="emptyInventory" class="empty-box text-center text-secondary p-4 d-none">Aún no hay insumos. Registra el primero para comenzar.</div>
     </section>
 
-    <section class="panel p-3 p-lg-4 mb-4"><div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">Productos y recetas</h2><p class="small text-secondary mb-0">Agrega o edita productos aquí. Después define sus insumos y porciones.</p></div><div class="d-flex align-items-center gap-2 flex-wrap"><span class="badge text-bg-light" id="databaseStatus">Conectando con la base local…</span><span class="badge text-bg-light" id="recipeProgress">0 recetas definidas</span><a class="btn btn-outline-success btn-sm" href="/categorias.html">Administrar categorías</a><button class="btn btn-success btn-sm" id="addProduct">＋ Agregar producto</button></div></div><div id="recipeProducts"></div></section>
+    <section class="panel p-3 p-lg-4 mb-4"><div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">Productos y recetas</h2><p class="small text-secondary mb-0">Agrega o edita productos aquí. Después define sus insumos y porciones.</p></div><div class="d-flex align-items-center gap-2 flex-wrap"><span class="badge text-bg-light" id="databaseStatus">Conectando con MySQL…</span><span class="badge text-bg-light" id="recipeProgress">0 recetas definidas</span><a class="btn btn-outline-success btn-sm" href="/categorias.html">Administrar categorías</a><button class="btn btn-success btn-sm" id="addProduct">＋ Agregar producto</button></div></div><div id="recipeProducts"></div></section>
 
     <section class="panel p-3 p-lg-4"><div class="mb-3"><h2 class="h5 fw-bold mb-1">Movimientos recientes</h2><p class="small text-secondary mb-0">Compras aumentan existencias; pérdidas reducen stock y se contabilizan aparte.</p></div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr class="small text-secondary"><th>Fecha</th><th>Movimiento</th><th>Insumo</th><th>Cantidad</th><th class="text-end">Valor</th><th>Detalle</th></tr></thead><tbody id="movementRows"></tbody></table></div><div id="emptyMovements" class="text-center text-secondary p-4 d-none">Todavía no hay movimientos registrados.</div></section>
   </main>
@@ -69,7 +69,7 @@
       }
       function toDatabaseProduct(product) {
         const category = databaseCategories.find(item => item.nombre === product.category);
-        if (!category) throw new Error(`La categoría «${product.category}» no está registrada en la base local.`);
+        if (!category) throw new Error(`La categoría «${product.category}» no está registrada en MySQL.`);
         return { nombre: product.name, descripcion: product.description || '', precioEstandar: Number(product.price), categoriaCodigo: category.codigo, disponible: product.available !== false };
       }
       async function saveProductToDatabase(product) {
@@ -85,17 +85,6 @@
         RestauranteCatalogo.saveProducts(products);
         return product;
       }
-      async function createProductInDatabase(product) {
-        const response = await fetch(productEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(toDatabaseProduct(product))
-        });
-        if (!response.ok) throw new Error(await apiError(response));
-        Object.assign(product, fromDatabaseProduct(await response.json()), { _database: true });
-        RestauranteCatalogo.saveProducts(products);
-        return product;
-      }
       async function synchronizeProducts() {
         const categoryResponse = await fetch(categoryEndpoint);
         if (!categoryResponse.ok) throw new Error(await apiError(categoryResponse));
@@ -104,34 +93,8 @@
         const productResponse = await fetch(productEndpoint);
         if (!productResponse.ok) throw new Error(await apiError(productResponse));
         const stored = await productResponse.json();
-        const dbByName = new Map(stored.map(item => [item.nombre.trim().toLocaleLowerCase(), item]));
-        const oldIds = new Map(products.map(item => [String(item.id), item.name]));
-        for (const product of products) {
-          const existing = dbByName.get(product.name.trim().toLocaleLowerCase());
-          if (existing) Object.assign(product, fromDatabaseProduct(existing), { _database: true });
-          else {
-            delete product._database;
-            await createProductInDatabase(product);
-          }
-        }
-        const localNames = new Set(products.map(product => product.name.trim().toLocaleLowerCase()));
-        stored.forEach(item => {
-          const key = item.nombre.trim().toLocaleLowerCase();
-          if (localNames.has(key)) return;
-          products.push({ ...fromDatabaseProduct(item), _database: true });
-          localNames.add(key);
-        });
-        // Preserve recipe links when the local database assigns new product IDs.
-        const migratedRecipes = { ...recipes };
-        for (const [oldId, name] of oldIds) {
-          const current = products.find(item => item.name === name);
-          if (current && migratedRecipes[oldId] && String(current.id) !== oldId) {
-            migratedRecipes[String(current.id)] = migratedRecipes[oldId];
-            delete migratedRecipes[oldId];
-          }
-        }
+        products = stored.map(item => ({ ...fromDatabaseProduct(item), _database: true }));
         Object.keys(recipes).forEach(key => delete recipes[key]);
-        Object.assign(recipes, migratedRecipes);
         localStorage.setItem(recipeKey, JSON.stringify(recipes));
         RestauranteCatalogo.saveProducts(products);
         renderRecipes();
@@ -139,7 +102,7 @@
         const verifiedResponse = await fetch(productEndpoint);
         if (!verifiedResponse.ok) throw new Error(await apiError(verifiedResponse));
         const verifiedProducts = await verifiedResponse.json();
-        databaseStatus.textContent = `Base local conectada · ${verifiedProducts.length} productos`;
+        databaseStatus.textContent = `MySQL conectado · ${verifiedProducts.length} productos`;
         databaseStatus.className = 'badge text-bg-success';
       }
       const localDateTime = value => value ? String(value).replace(/Z$/, '') : new Date().toISOString().replace(/Z$/, '');
@@ -152,49 +115,9 @@
       const fromDatabaseIngredient = item => ({ id: item.codigo, name: item.nombre, unit: item.unidad,
         minimumStock: Number(item.stockMinimo), stock: Number(item.existencia), averageCost: Number(item.costoPromedio) });
       async function synchronizeInventory() {
-        const oldIngredients = ingredients.map(item => ({ ...item }));
-        const oldMovements = movements.map(item => ({ ...item }));
-        const oldRecipes = JSON.parse(JSON.stringify(recipes));
-        let databaseIngredients = await requestJson(ingredientEndpoint, { cache: 'no-store' });
-        const byName = new Map(databaseIngredients.map(item => [item.nombre.trim().toLocaleLowerCase(), item]));
-        for (const item of oldIngredients) {
-          const key = item.name.trim().toLocaleLowerCase();
-          if (byName.has(key)) continue;
-          const created = await requestJson(ingredientEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ nombre: item.name, unidad: item.unit, stockMinimo: Number(item.minimumStock || 0),
-              existencia: Number(item.stock || 0), costoPromedio: Number(item.averageCost || 0) }) });
-          byName.set(key, created);
-        }
-        databaseIngredients = await requestJson(ingredientEndpoint, { cache: 'no-store' });
-        const dbIngredientByName = new Map(databaseIngredients.map(item => [item.nombre.trim().toLocaleLowerCase(), item]));
-        const oldIngredientNameById = new Map(oldIngredients.map(item => [String(item.id), item.name]));
-        const databaseMovementRows = await requestJson(movementEndpoint, { cache: 'no-store' });
-        if (!databaseMovementRows.length) {
-          for (const old of oldMovements) {
-            const name = old.ingredientName || oldIngredientNameById.get(String(old.ingredientId));
-            const ingredient = dbIngredientByName.get(String(name || '').trim().toLocaleLowerCase());
-            if (!ingredient || !['Compra', 'Pérdida', 'Consumo por venta'].includes(old.type)) continue;
-            await requestJson(movementEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ insumoCodigo: ingredient.codigo, tipo: old.type, cantidad: Number(old.quantity), costo: Number(old.cost || 0),
-                nota: old.note || '', fecha: localDateTime(old.date), aplicarExistencia: false }) });
-          }
-        }
-        let databaseRecipes = await requestJson(recipeEndpoint, { cache: 'no-store' });
-        const recipeProducts = new Set(databaseRecipes.map(line => String(line.productoCodigo)));
-        for (const product of products) {
-          if (recipeProducts.has(String(product.id))) continue;
-          const localRecipe = oldRecipes[String(product.id)] || oldRecipes[product.name] || [];
-          if (!localRecipe.length) continue;
-          const lines = localRecipe.map(part => {
-            const oldName = part.ingredientName || oldIngredientNameById.get(String(part.ingredientId));
-            const ingredient = dbIngredientByName.get(String(oldName || '').trim().toLocaleLowerCase());
-            return ingredient ? { insumoCodigo: ingredient.codigo, cantidad: Number(part.quantity) } : null;
-          }).filter(Boolean);
-          if (lines.length) await requestJson(`${recipeEndpoint}/${product.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lineas: lines }) });
-        }
-        databaseIngredients = await requestJson(ingredientEndpoint, { cache: 'no-store' });
+        const databaseIngredients = await requestJson(ingredientEndpoint, { cache: 'no-store' });
         const dbMovements = await requestJson(movementEndpoint, { cache: 'no-store' });
-        databaseRecipes = await requestJson(recipeEndpoint, { cache: 'no-store' });
+        const databaseRecipes = await requestJson(recipeEndpoint, { cache: 'no-store' });
         ingredients = databaseIngredients.filter(item => item.activo).map(fromDatabaseIngredient);
         movements = dbMovements;
         Object.keys(recipes).forEach(key => delete recipes[key]);
@@ -203,10 +126,10 @@
         localStorage.setItem(recipeKey, JSON.stringify(recipes));
         render();
         const databaseStatus = document.getElementById('databaseStatus');
-        databaseStatus.textContent = `Base local conectada · ${products.length} productos · ${ingredients.length} insumos`;
+        databaseStatus.textContent = `MySQL conectado · ${products.length} productos · ${ingredients.length} insumos`;
         databaseStatus.className = 'badge text-bg-success';
         const inventoryStatus = document.getElementById('inventoryStatus');
-        inventoryStatus.textContent = `Base local conectada · ${movements.length} movimientos · ${Object.keys(recipes).length} recetas`;
+        inventoryStatus.textContent = `MySQL conectado · ${movements.length} movimientos · ${Object.keys(recipes).length} recetas`;
         inventoryStatus.className = 'badge text-bg-success mt-2';
       }
       async function reloadInventoryFromDatabase() {
@@ -495,7 +418,7 @@
           productModal.hide(); renderRecipes();
         } catch (error) {
           if (!existing) products = products.filter(item => item !== product);
-          alert(`No se pudo guardar el producto en la base local: ${error.message}`);
+          alert(`No se pudo guardar el producto en MySQL: ${error.message}`);
         } finally { submitButton.disabled = false; }
       });
       function addRecipeLine(value = null) {
@@ -551,7 +474,7 @@
           recipes[String(selectedRecipeProduct.id)] = result.map(line => ({ ingredientId: line.insumoCodigo, quantity: Number(line.cantidad) }));
           localStorage.setItem(recipeKey, JSON.stringify(recipes));
           recipeModal.hide(); renderRecipes();
-        } catch (error) { alert(`No se pudo guardar la receta en la base local: ${error.message}`); }
+        } catch (error) { alert(`No se pudo guardar la receta en MySQL: ${error.message}`); }
       };
       function openMovement(item, type) {
         document.getElementById('movementForm').reset();
@@ -578,7 +501,7 @@
           const saved = await requestJson(ingredientEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ nombre: name, unidad: document.getElementById('baseUnit').value, stockMinimo: Number(document.getElementById('minimumStock').value) || 0, existencia: 0, costoPromedio: 0 }) });
           ingredients.push(fromDatabaseIngredient(saved)); saveData(); ingredientModal.hide(); render();
-        } catch (error) { alert(`No se pudo registrar el insumo en la base local: ${error.message}`); }
+        } catch (error) { alert(`No se pudo registrar el insumo en MySQL: ${error.message}`); }
       });
       document.getElementById('movementForm').addEventListener('submit', async event => {
         event.preventDefault();
@@ -601,12 +524,12 @@
             body: JSON.stringify({ insumoCodigo: item.id, tipo: type, cantidad: quantity, costo: cost, nota: note,
               fecha: new Date().toISOString().replace(/Z$/, ''), aplicarExistencia: true }) });
           await reloadInventoryFromDatabase(); movementModal.hide();
-        } catch (error) { alert(`No se pudo guardar el movimiento en la base local: ${error.message}`); }
+        } catch (error) { alert(`No se pudo guardar el movimiento en MySQL: ${error.message}`); }
       });
       render();
       inventoryReady = synchronizeProducts().then(synchronizeInventory).catch(error => {
         const databaseStatus = document.getElementById('databaseStatus');
-        databaseStatus.textContent = 'Sin conexión con la base local';
+        databaseStatus.textContent = 'Sin conexión con MySQL';
         databaseStatus.className = 'badge text-bg-danger';
         const inventoryStatus = document.getElementById('inventoryStatus');
         inventoryStatus.textContent = `No se sincronizó Bodega: ${error.message}`;
@@ -614,7 +537,7 @@
         const notice = document.createElement('div');
         notice.className = 'alert alert-warning mx-auto mt-3';
         notice.style.maxWidth = '1100px';
-        notice.textContent = `No se pudo sincronizar Bodega con la base local: ${error.message}. Revisa que la aplicación esté activa y vuelve a cargar.`;
+        notice.textContent = `No se pudo sincronizar Bodega con MySQL: ${error.message}. Revisa que la aplicación esté activa y vuelve a cargar.`;
         document.querySelector('main').prepend(notice);
       });
     })();

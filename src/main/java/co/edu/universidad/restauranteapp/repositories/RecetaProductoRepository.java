@@ -9,5 +9,4 @@ public interface RecetaProductoRepository extends JpaRepository<RecetaProducto, 
     List<RecetaProducto> findByProducto_CodigoOrderByCodigoAsc(Long productoCodigo);
     void deleteByProducto_Codigo(Long productoCodigo);
     boolean existsByInsumo_Codigo(Long insumoCodigo);
-    boolean existsByProducto_CodigoAndInsumo_Codigo(Long productoCodigo, Long insumoCodigo);
 }
