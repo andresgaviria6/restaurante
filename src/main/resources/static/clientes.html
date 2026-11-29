@@ -156,7 +156,7 @@
         localStorage.setItem(clientKey, JSON.stringify(clients)); modal.hide(); render();
       });
       loadData().then(render).catch(error => {
-        clientRows.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">No se pudieron cargar los clientes desde MySQL: ${error.message}</td></tr>`;
+        clientRows.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">No se pudieron cargar los clientes desde la base local: ${error.message}</td></tr>`;
       });
     })();
   </script>

@@ -46,7 +46,7 @@
         <div id="cartLines"><div class="text-secondary small py-4 text-center">Aún no has agregado productos.</div></div>
         <div class="total-box p-3 mt-3"><div class="d-flex justify-content-between small text-secondary"><span>Total</span><span class="fw-bold fs-5 text-dark" id="totalAmount">$0</span></div><div class="d-flex justify-content-between small text-secondary mt-2"><span>Saldo pendiente</span><span id="balanceAmount">$0</span></div></div>
         <button class="btn btn-success btn-lg w-100 mt-3" id="saveAccount">Guardar cuenta abierta</button><button class="btn btn-outline-success w-100 mt-2" id="payNow">Pagar ahora</button><button class="btn btn-outline-danger w-100 mt-2" id="closeUnpaid">Cerrar sin pagar</button><button class="btn btn-outline-secondary w-100 mt-2" id="cancelDraft">Cancelar borrador</button>
-        <div class="small text-secondary mt-3">Las cuentas, productos y pagos se guardan en MySQL.</div>
+        <div class="small text-secondary mt-3">Las cuentas, productos y pagos se guardan en la base local.</div>
       </div></aside>
     </div>
   </main>
@@ -243,7 +243,7 @@
           ['saveAccount', 'payNow', 'closeUnpaid'].forEach(id => { document.getElementById(id).disabled = false; });
           render();
         })().catch(error => {
-          alert(`No se pudo abrir la cuenta desde MySQL: ${error.message}`);
+          alert(`No se pudo abrir la cuenta desde la base local: ${error.message}`);
           location.href = '/';
         });
       }
@@ -292,11 +292,11 @@
             available: product.disponible
           }));
           menuCategories = RestauranteCatalogo.categories.filter(category => menuProducts.some(product => product.category === category));
-          status.textContent = `Catálogo cargado desde MySQL · ${menuProducts.length} productos`;
+          status.textContent = `Catálogo cargado desde la base local · ${menuProducts.length} productos`;
           status.className = 'small text-success mb-3';
           renderProductCatalog();
         } catch (error) {
-          status.textContent = `No se pudo cargar el catálogo de MySQL (${error.message}). Se muestran los productos guardados en este navegador.`;
+          status.textContent = `No se pudo cargar el catálogo de la base local (${error.message}). Se muestran los productos guardados en este navegador.`;
           status.className = 'small text-warning mb-3';
           menuProducts = RestauranteCatalogo.getProducts();
           renderProductCatalog();
@@ -335,11 +335,11 @@
             existingAccount = await persistAccount(existingAccount);
             if (existingAccount.stockConsumed) await refreshBodegaCache();
             mirrorAccount(existingAccount);
-            alert('Cambios guardados en MySQL.');
+            alert('Cambios guardados en la base local.');
             window.location.href = '/';
             return true;
           } catch (error) {
-            alert(`No se pudo guardar la cuenta en MySQL: ${error.message}`);
+            alert(`No se pudo guardar la cuenta en la base local: ${error.message}`);
             return false;
           }
         }
@@ -361,11 +361,11 @@
           const saved = await persistAccount(account);
           if (saved.stockConsumed) await refreshBodegaCache();
           mirrorAccount(saved);
-          alert(closeUnpaid ? `Cuenta #${String(saved.number).padStart(4, '0')} cerrada sin pagar. La deuda quedó guardada en MySQL.` : `Cuenta #${String(saved.number).padStart(4, '0')} guardada en MySQL. Saldo pendiente: ${money(saved.balance)}.`);
+          alert(closeUnpaid ? `Cuenta #${String(saved.number).padStart(4, '0')} cerrada sin pagar. La deuda quedó guardada en la base local.` : `Cuenta #${String(saved.number).padStart(4, '0')} guardada en la base local. Saldo pendiente: ${money(saved.balance)}.`);
           window.location.href = '/';
           return true;
         } catch (error) {
-          alert(`No se pudo guardar la cuenta en MySQL: ${error.message}`);
+          alert(`No se pudo guardar la cuenta en la base local: ${error.message}`);
           return false;
         }
       }
@@ -436,12 +436,12 @@
             existingAccount = await persistAccount(existingAccount);
             if (existingAccount.stockConsumed) await refreshBodegaCache();
             mirrorAccount(existingAccount);
-            alert(`Pago guardado en MySQL. Saldo pendiente: ${money(existingAccount.balance)}.`);
+            alert(`Pago guardado en la base local. Saldo pendiente: ${money(existingAccount.balance)}.`);
             window.location.href = '/';
             return;
           } catch (error) {
             Object.assign(existingAccount, previousAccount);
-            alert(`No se pudo guardar el pago en MySQL: ${error.message}`);
+            alert(`No se pudo guardar el pago en la base local: ${error.message}`);
             return;
           }
         }
