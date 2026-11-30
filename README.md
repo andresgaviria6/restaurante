@@ -190,10 +190,3 @@ La primera ejecución puede tardar mientras Maven descarga las dependencias.
 ## Abrir la aplicación
 
 Cuando Spring Boot indique que Tomcat inició en el puerto 8080, abre [http://localhost:8080/](http://localhost:8080/).
-
-## contrseñas
--nos sirven para acceder a las secciones de administrador y bodega
-```contrseñas
- administrador= "admin"
- bodega= "bodega"
-```
